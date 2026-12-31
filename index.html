@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="aurora">
+<title>
+  IT101 — أساسيات تكنولوجيا المعلومات | منصة المراجعة التفاعلية | إنشاء وتطوير Eng Abdo</title>
+<meta name="author" content="Eng Abdo">
+<meta name="description" content="بنك أسئلة وملخصات وبطاقات تعليمية ومختبر بوابات منطقية لمقرر أساسيات تكنولوجيا المعلومات.">
+<meta property="og:title" content="منصة مراجعة IT101">
+<meta property="og:description" content="بنك أسئلة وملخصات وبطاقات تعليمية ومختبر بوابات منطقية لمقرر أساسيات تكنولوجيا المعلومات.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abdoelzaeem007.github.io/it101/IT/img/og-banner.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1120">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <h1 id="app-title">IT101 — أساسيات تكنولوجيا المعلومات</h1>
+      <p id="app-subtitle">جامعة أسيوط الأهلية • بنك الأسئلة الشامل (241 سؤال)، مختبر البوابات، البطاقات التعليمية والملخصات</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm" id="btn-lang" onclick="toggleExpLang()">لغة الشرح: العربية</button>
+      <button type="button" class="btn btn-sm" id="btn-theme" onclick="toggleTheme()">المظهر: داكن</button>
+      <button type="button" class="btn btn-sm" id="btn-backup-export" data-i18n="btnBackupExport" onclick="downloadProgressBackup()">تصدير نسخة احتياطية</button>
+      <button type="button" class="btn btn-sm" id="btn-backup-import" data-i18n="btnBackupImport" onclick="document.getElementById('backup-file').click()">استعادة نسخة</button>
+      <input type="file" id="backup-file" accept="application/json,.json" hidden onchange="restoreProgressBackup(this)">
+      <button type="button" class="btn btn-sm btn-danger" id="btn-reset" onclick="resetProgress(this)">إعادة ضبط التقدم</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+    <button type="button" class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-i18n="navDash">الرئيسية</span></button>
+    <button type="button" class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-9M20 13v7H4V4h11"/></svg><span data-i18n="navQuiz">الاختبارات والامتحان</span> <span class="badge-pill">241</span></button>
+    <button type="button" class="tab-btn" data-tab="mistakes" onclick="switchTab('mistakes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span data-i18n="navMistakes">بنك الأخطاء</span> <span class="badge-pill badge-danger" id="badge-mistakes">0</span></button>
+    <button type="button" class="tab-btn" data-tab="flashcards" onclick="switchTab('flashcards')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v13H3zM8 4h13v13"/></svg><span data-i18n="navCards">البطاقات التعليمية</span> <span class="badge-pill" id="badge-fc">0</span></button>
+    <button type="button" class="tab-btn" data-tab="lab" onclick="switchTab('lab')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6a7 7 0 010 14H5zM2 9h3M2 15h3M18 12h4"/></svg><span data-i18n="navLab">مختبر البوابات المنطقية</span></button>
+    <button type="button" class="tab-btn" data-tab="summaries" onclick="switchTab('summaries')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span data-i18n="navSum">الملخصات الدراسية</span></button>
+  </nav>
+
+  <div id="toast-msg" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="tab-panel active">
+<div class="hero">
+<div class="ring" id="hero-ring"><b id="hero-pct">0%</b></div>
+<div class="t"><h2 id="hero-title"></h2><p id="hero-sub"></p></div>
+<button type="button" class="btn" id="hero-btn" onclick="switchTab('quiz')"></button>
+<button type="button" class="btn alt" onclick="startExamFromDash()">امتحان تجريبي</button>
+</div>
+    <div class="map" id="topic-map"></div>
+    <section class="panel exam-history-panel" id="exam-history-panel" aria-live="polite">
+      <div class="exam-history-head"><div><h2 data-i18n="examHistoryTitle">سجل الامتحانات والتقدم</h2><p data-i18n="examHistoryDesc">متابعة آخر النتائج ومتوسط الأداء والمحور الأضعف في كل محاولة.</p></div><span class="chip" id="exam-history-average">لا توجد نتائج بعد</span></div>
+      <div id="exam-history-list" class="exam-history-list"></div>
+    </section>
+<div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiSolved">الأسئلة المجابة</span>
+        <span class="kpi-val" id="stat-solved">0 / 241</span>
+        <div class="progress-track"><div class="progress-fill" id="bar-solved" style="width:0%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiAccuracy">نسبة الدقة</span>
+        <span class="kpi-val" id="stat-acc">0%</span>
+        <span class="kpi-sub" id="stat-acc-sub">0 إجابة صحيحة من 0 محاولة</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiHigh">أعلى درجة امتحان</span>
+        <span class="kpi-val" id="stat-high">0%</span>
+        <span class="kpi-sub" id="stat-exams-count">عدد الامتحانات المكتملة: 0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiMistakes">بنك الأخطاء النشط</span>
+        <span class="kpi-val" id="stat-mistakes">0</span>
+        <span class="kpi-sub" data-i18n="kpiMistakesHint">يُحذف السؤال بعد إجابته صحيحاً مرتين متتاليتين</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiCards">إتقان البطاقات</span>
+        <span class="kpi-val" id="stat-cards">0 / 96</span>
+        <div class="progress-track"><div class="progress-fill good" id="bar-cards" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2 data-i18n="catBreakdown">التقدم حسب المحاور الثمانية</h2>
+        <div id="dash-categories" style="display:grid; gap:12px;"></div>
+      </div>
+      <div class="panel" style="display:grid; gap:14px; align-content:start;">
+        <h2 data-i18n="quickActions">إجراءات سريعة للمذاكرة</h2>
+        <p style="margin:0; color:var(--on-surface-variant);" data-i18n="quickDesc">ملاحظة المنهج: جميع أسئلة الامتحان وخياراتها باللغة الإنجليزية دائماً مطابقةً للامتحانات الرسمية، مع إمكانية تبديل لغة الشرح بين العربية والإنجليزية.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" onclick="startExamFromDash()" data-i18n="btnStartExam50">بدء محاكاة امتحان</button>
+          <button type="button" class="btn" onclick="switchTab('quiz')" data-i18n="btnStartPractice">تدريب حر بالشرح الفوري</button>
+          <button type="button" class="btn" onclick="switchTab('mistakes')" data-i18n="btnGoMistakes">مراجعة الأخطاء</button>
+          <button type="button" class="btn" onclick="switchTab('lab')" data-i18n="btnGoLab">مختبر البوابات</button>
+        </div>
+        <div style="padding:12px; background:var(--background); border:var(--hairline); border-radius:var(--rounded);">
+          <strong data-i18n="cScopeTitle">توزيع درجات المقرر ونطاق لغة C:</strong>
+          <ul class="summary-list" style="margin-top:6px; font-size:0.9rem; color:var(--on-surface-variant);">
+            <li data-i18n="cScope1">التقييم: 50% امتحان نهائي + 20% ميدتيرم + 10% كويزات + 20% عملي.</li>
+            <li data-i18n="cScope2">أسئلة لغة C مقتصرة حصرياً على أول 5 شرائح: ما هي C، لماذا نتعلم C، والفرق بين C و C++.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ & EXAM SIMULATOR -->
+  <section id="tab-topic" class="tab-panel"><div class="reading" id="topic-body"></div></section>
+<section id="tab-quiz" class="tab-panel">
+    <div class="controls-bar">
+      <div class="field-group">
+        <label for="quiz-mode" data-i18n="lblMode">الوضع</label>
+        <select id="quiz-mode" class="select" onchange="onQuizConfigChange()">
+          <option value="practice">Practice Mode (شرح فوري)</option>
+          <option value="exam">Exam Simulator</option>
+        </select>
+      </div>
+      <div class="field-group" id="wrap-cat">
+        <label for="quiz-cat" data-i18n="lblCat">المحور</label>
+        <select id="quiz-cat" class="select" onchange="onQuizConfigChange()">
+          <option value="all">All Categories (241)</option>
+          <option value="keywords">Keywords & Definitions (32)</option>
+          <option value="hardware">Hardware, Memory & WD Colors (35)</option>
+          <option value="ports">Ports & Adapter Cards (24)</option>
+          <option value="software">Software, OS & C vs C++ (19)</option>
+          <option value="numbers">Numbers & Acronyms (22)</option>
+          <option value="numsys">Number Systems & Binary Arithmetic (34)</option>
+          <option value="logic">Logic Gates & Boolean Algebra (40)</option>
+          <option value="algo">Algorithms & Flowcharts (35)</option>
+        </select>
+      </div>
+      <div class="field-group" id="wrap-type">
+        <label for="quiz-type" data-i18n="lblType">نوع السؤال</label>
+        <select id="quiz-type" class="select" onchange="onQuizConfigChange()">
+          <option value="all">All Types (MCQ + T/F)</option>
+          <option value="mcq">Multiple Choice (MCQ)</option>
+          <option value="tf">True / False</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-start-exam" style="display:none;" onclick="initExamSession()" data-i18n="btnNewExam">بدء امتحان جديد</button>
+        <button type="button" class="btn" id="btn-shuffle-q" onclick="shufflePractice()" data-i18n="btnShuffleQ">ترتيب عشوائي</button>
+      </div>
+    </div>
+
+    <div id="exam-hud" class="panel" style="display:none; gap:12px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <strong data-i18n="examStatusTitle">وضع الامتحان النهائي</strong>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant);" id="exam-answered-count">تمت الإجابة: 0 / 50</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="chip chip-warn mono" id="exam-timer" style="font-size:1.1rem;">60:00</span>
+          <button type="button" class="btn btn-primary" id="btn-submit-exam" onclick="askSubmit()" data-i18n="btnSubmitExam">تسليم الامتحان</button>
+        </div>
+      </div>
+      <div id="exam-result-banner" style="display:none; padding:12px; border-radius:var(--rounded); background:var(--background); border:var(--hairline);"></div>
+      <div class="exam-nav-grid" id="exam-nav-grid"></div>
+    </div>
+
+    <div id="quiz-stage" class="quiz-card"></div>
+<p class="kbd-hint">اختصار: اضغط 1 – 4 لاختيار الإجابة</p>
+  </section>
+
+  <!-- MISTAKES BANK -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="panel" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div>
+        <h2 style="margin-bottom:4px;" data-i18n="mistakesTitle">بنك الأخطاء الذكي</h2>
+        <p style="margin:0; color:var(--on-surface-variant);" data-i18n="mistakesDesc">كل إجابة خاطئة في التدريب أو الامتحان تُضاف هنا تلقائياً، ولا تُحذف إلا بعد الإجابة عليها بشكل صحيح مرتين متتاليتين.</p>
+      </div>
+      <span class="chip chip-warn" id="mistakes-summary-chip">0 أسئلة بحاجة للمراجعة</span>
+    </div>
+    <div id="mistakes-stage" class="quiz-card"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="tab-flashcards" class="tab-panel">
+    <div class="controls-bar">
+      <div class="field-group">
+        <label for="fc-cat" data-i18n="lblFcCat">تصنيف البطاقات</label>
+        <select id="fc-cat" class="select" onchange="filterFlashcards()">
+          <option value="all">All Cards (96)</option>
+          <option value="def">Core Definitions (24)</option>
+          <option value="acr">Acronyms (19)</option>
+          <option value="wd">WD Drive Colors (7)</option>
+          <option value="adapter">14 Adapter Cards (14)</option>
+          <option value="flow">9 Flowchart Symbols (9)</option>
+          <option value="os">5 OS Termination States (5)</option>
+          <option value="numsys">Number Systems & Arithmetic (10)</option>
+          <option value="logic">Logic Gates & Boolean Laws (8)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="btn-fc-reverse" onclick="toggleFcReverse()" data-i18n="btnReverse">الوضع العكسي: إظهار المصطلح أولاً</button>
+        <button type="button" class="btn" id="btn-fc-due" onclick="toggleDueReview()">مراجعة البطاقات المستحقة</button>
+        <button type="button" class="btn" onclick="shuffleFlashcards()" data-i18n="btnShuffleFc">خلط البطاقات</button>
+      </div>
+    </div>
+
+    <div class="panel" style="display:grid; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="fc-counter" class="mono">1 / 96</span>
+        <span id="fc-mastered-info" class="chip chip-good">0 متقنة</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill good" id="fc-progress-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="flashcard-inner" id="fc-card" tabindex="0" role="button" aria-label="اقلب البطاقة" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}">
+        <div class="fc-face">
+          <span class="chip" id="fc-front-badge">Definition</span>
+          <div class="fc-term en-block" id="fc-front-title" style="text-align:center;"></div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant);" data-i18n="tapToFlip">اضغط على البطاقة لقلبها ورؤية الإجابة</div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="chip chip-good" id="fc-back-badge">Answer</span>
+          <div class="fc-body" id="fc-back-body"></div>
+          <div class="chip chip-warn" id="fc-back-clue"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+      <button type="button" class="btn" onclick="prevFlashcard()" data-i18n="btnPrev">السابق</button>
+      <button type="button" class="btn btn-danger" onclick="markFlashcard(false)" data-i18n="btnReviewAgain">أعد المراجعة</button>
+      <button type="button" class="btn btn-success" onclick="markFlashcard(true)" data-i18n="btnGotIt">أتقنتها ✓</button>
+      <button type="button" class="btn" onclick="nextFlashcard()" data-i18n="btnNext">التالي</button>
+    </div>
+  </section>
+
+  <!-- LOGIC GATES LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="panel" style="display:grid; gap:14px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin-bottom:4px;" data-i18n="labTitle">مختبر البوابات المنطقية التفاعلي (8 بوابات)</h2>
+          <p style="margin:0; color:var(--on-surface-variant);" data-i18n="labDesc">اختر البوابة المنطقية وبدّل قيم المدخلات A و B لمشاهدة سريان الإشارة في الدائرة، المعادلة البوليانية، والصف النشط في جدول الحقيقة.</p>
+        </div>
+      </div>
+      <div class="gate-selector" id="gate-selector">
+        <button type="button" class="gate-pill active" onclick="selectGate('AND')">AND</button>
+        <button type="button" class="gate-pill" onclick="selectGate('OR')">OR</button>
+        <button type="button" class="gate-pill" onclick="selectGate('NOT')">NOT</button>
+        <button type="button" class="gate-pill" onclick="selectGate('BUFFER')">BUFFER</button>
+        <button type="button" class="gate-pill" onclick="selectGate('NAND')">NAND</button>
+        <button type="button" class="gate-pill" onclick="selectGate('NOR')">NOR</button>
+        <button type="button" class="gate-pill" onclick="selectGate('XOR')">XOR</button>
+        <button type="button" class="gate-pill" onclick="selectGate('XNOR')">XNOR</button>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <div class="panel" style="display:grid; gap:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-input-a" onclick="toggleInput('A')">Input A = 0</button>
+            <button type="button" class="btn btn-primary" id="btn-input-b" onclick="toggleInput('B')">Input B = 0</button>
+          </div>
+          <div class="chip chip-good mono" id="lab-eq" style="font-size:1rem;">X = A · B</div>
+        </div>
+        <div class="svg-well" id="lab-svg-wrap"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="lab-rule-text" style="color:var(--on-surface-variant); font-size:0.95rem;"></span>
+          <span class="chip mono" id="lab-output-badge" style="font-size:1rem;">Output X = 0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="labTruthTitle">جدول الحقيقة (Truth Table)</h3>
+        <div class="table-wrap">
+          <table class="data-table en-block" id="lab-truth-table"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARIES -->
+  <section id="tab-summaries" class="tab-panel">
+<!-- PHASE 3: summary viewer -->
+<div class="sum-view" id="sum-view">
+  <div class="sum-head" dir="ltr"><button type="button" class="btn btn-primary" id="sum-download">⬇️ تنزيل الملخص</button></div>
+  <iframe id="sum-frame" title="Course summary"></iframe>
+</div>
+
+    <div class="grid-2" id="summaries-grid"></div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="tab-cheatsheet" class="tab-panel">
+    <div class="controls-bar">
+      <div class="field-group">
+        <label for="cheat-search" data-i18n="lblSearchCheat">بحث فوري في الورقة السريعة (أرقام، وحدات، معاملات، قوانين، أمثلة)</label>
+        <input type="search" id="cheat-search" class="input" placeholder="ابحث هنا... مثل USB أو DeMorgan أو Nanosecond أو Stamps" oninput="filterCheatSheet(this.value)">
+      </div>
+    </div>
+    <div class="grid-2" id="cheatsheet-grid"></div>
+  </section>
+
+  <footer class="site-credit" style="margin-top:24px; padding:16px 0; border-top:var(--hairline); text-align:center; font-size:0.95rem; color:var(--on-surface-variant);">
+    إنشاء وتطوير <strong><bdi>Eng Abdo</bdi></strong>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script src="js/app-core.js"></script>
+<script src="js/home-hero.js"></script>
+<script src="js/topic-map.js"></script>
+
+
+<script src="js/summaries.js"></script>
+<script src="js/study-tools.js"></script>
+<dialog id="submit-confirm" dir="rtl" style="width:min(420px,94vw);border:var(--hairline);border-radius:var(--rounded-lg);padding:22px;background:var(--surface-container-low);color:var(--on-surface)">
+<h2 style="margin-top:0" id="sc-title"></h2><p id="sc-info"></p>
+<div class="actions"><button type="button" class="btn" id="sc-no" autofocus></button><button type="button" class="btn btn-primary" id="sc-yes"></button></div>
+</dialog>
+<script src="js/exam-submit.js"></script>
+<dialog id="exam-setup" dir="rtl">
+<h2>هل أنت مستعد للامتحان؟</h2>
+<p>اختار عدد الأسئلة والمحاور اللي عايز تمتحن فيها.</p>
+<fieldset><legend>عدد الأسئلة</legend><div class="pick" id="pick-n"></div></fieldset>
+<fieldset><legend>المحاور</legend><button type="button" class="btn btn-sm" id="pick-all">تحديد / إلغاء الكل</button><div class="pick" id="pick-c"></div></fieldset>
+<div class="pick"><label><input type="checkbox" id="pick-wrong">امتحني في أخطائي بس</label></div>
+<p id="pick-info" role="status"></p>
+<button type="button" class="btn btn-primary" id="pick-practice" hidden>افتح التدريب الحر</button>
+<div class="actions"><button type="button" class="btn btn-primary" id="pick-go">أيوه، ابدأ الامتحان</button><button type="button" class="btn" id="pick-no">لسه، رجوع</button></div>
+</dialog>
+
+<script src="js/exam-setup.js"></script>
+
+<script src="js/exam-resume.js"></script>
+
+<script src="js/header-settings.js"></script>
+<script src="js/translation.js"></script>
+
+<nav class="floating-bottom-nav" aria-label="التنقل السريع">
+  <button type="button" class="nav-item active" data-bnav="dashboard" onclick="switchTab('dashboard');window.scrollTo({top:0,behavior:'smooth'});">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></span>
+    <span>الرئيسية</span>
+  </button>
+  <button type="button" class="nav-item" data-bnav="quiz" onclick="document.getElementById('quiz-mode').value='practice';switchTab('quiz');onQuizConfigChange();window.scrollTo({top:0,behavior:'smooth'});">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
+    <span>المذاكرة</span>
+  </button>
+  <button type="button" class="nav-item" data-bnav="summaries" onclick="switchTab('summaries');window.scrollTo({top:0,behavior:'smooth'});">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg></span>
+    <span>الملخصات الدراسية</span>
+  </button>
+  <button type="button" class="nav-item" id="fn-more" onclick="document.querySelector('.nav-tabs').classList.toggle('open')">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+    <span>المزيد</span>
+  </button>
+</nav>
+<script src="js/navigation.js"></script>
+
+
+
+
+
+
+
+
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
