@@ -321,6 +321,7 @@
 
   <footer class="site-credit" style="margin-top:24px; padding:16px 0; border-top:var(--hairline); text-align:center; font-size:0.95rem; color:var(--on-surface-variant);">
     إنشاء وتطوير <strong><bdi>Eng Abdo</bdi></strong>
+    <div id="visit-count" hidden style="margin-top:8px;"></div>
     <div style="margin-top:12px;"><button type="button" class="btn share-btn">📤 شارك المنصة</button></div>
   </footer>
 </div>
@@ -428,5 +429,21 @@
 <!-- عداد الزوار -->
 <script data-goatcounter="https://abdoelzaem.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+// عرض عدد الزيارات
+(function(){
+  var box=document.getElementById('visit-count'),n=null;
+  function show(){
+    if(n===null)return;
+    box.textContent=(document.documentElement.lang==='en'?'👁️ Visits: ':'👁️ عدد الزيارات: ')+n;
+    box.hidden=false;
+  }
+  fetch('https://abdoelzaem.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){n=d.count;show()})
+    .catch(function(){});
+  new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
