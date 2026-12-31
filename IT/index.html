@@ -39,6 +39,7 @@
       <p id="app-subtitle">جامعة أسيوط الأهلية • بنك الأسئلة الشامل (241 سؤال)، مختبر البوابات، البطاقات التعليمية والملخصات</p>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="btn btn-sm share-btn">📤 شارك المنصة</button>
       <button type="button" class="btn btn-sm" id="btn-lang" onclick="toggleExpLang()">لغة الشرح: العربية</button>
       <button type="button" class="btn btn-sm" id="btn-theme" onclick="toggleTheme()">المظهر: داكن</button>
       <button type="button" class="btn btn-sm" id="btn-backup-export" data-i18n="btnBackupExport" onclick="downloadProgressBackup()">تصدير نسخة احتياطية</button>
@@ -320,6 +321,7 @@
 
   <footer class="site-credit" style="margin-top:24px; padding:16px 0; border-top:var(--hairline); text-align:center; font-size:0.95rem; color:var(--on-surface-variant);">
     إنشاء وتطوير <strong><bdi>Eng Abdo</bdi></strong>
+    <div style="margin-top:12px;"><button type="button" class="btn share-btn">📤 شارك المنصة</button></div>
   </footer>
 </div>
 
@@ -401,5 +403,30 @@
 
 
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
+<script>
+// زر مشاركة المنصة
+(function(){
+  var url='https://abdoelzaeem007.github.io/it101/IT/';
+  var btns=document.querySelectorAll('.share-btn');
+  function en(){return document.documentElement.lang==='en'}
+  function label(){btns.forEach(function(b){b.textContent=en()?'📤 Share':'📤 شارك المنصة'})}
+  function share(e){
+    var b=e.currentTarget;
+    var text=en()?'IT101 revision platform':'منصة مراجعة IT101';
+    if(navigator.share){navigator.share({title:text,text:text,url:url}).catch(function(){});return}
+    var wa=function(){window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank')};
+    if(!navigator.clipboard){wa();return}
+    navigator.clipboard.writeText(url).then(function(){
+      b.textContent=en()?'Link copied ✓':'تم نسخ الرابط ✓';setTimeout(label,2000);
+    },wa);
+  }
+  btns.forEach(function(b){b.addEventListener('click',share)});
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  label();
+})();
+</script>
+<!-- عداد الزوار -->
+<script data-goatcounter="https://abdoelzaem.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
