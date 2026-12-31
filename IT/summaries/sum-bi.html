@@ -1,0 +1,845 @@
+<!-- PASTE BILINGUAL HTML HERE -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>IT101 Final Capsule — Bilingual Edition</title>
+<style>
+@page {
+    size: A4;
+    margin: 16mm 14mm 18mm 14mm;
+    background-color: #f8fafc;
+    @bottom-left {
+        content: "IT101 — IT Fundamentals | Final Exam 50/50 Capsule";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+    }
+    @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+    }
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #f8fafc;
+}
+.hero-banner {
+    background-color: #0f172a;
+    color: #ffffff;
+    margin: -16mm -14mm 18px -14mm;
+    padding: 24px 14mm 20px 14mm;
+    border-bottom: 5px solid #0ea5e9;
+}
+.hero-kicker {
+    font-size: 8pt;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.hero-title {
+    font-size: 20pt;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    line-height: 1.25;
+}
+.hero-subtitle {
+    font-size: 9.5pt;
+    color: #cbd5e1;
+    margin: 0 0 14px 0;
+}
+.stats-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px 0;
+    margin: 0 -8px;
+}
+.stat-cell {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 25%;
+    vertical-align: top;
+}
+.stat-label {
+    font-size: 6.8pt;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: bold;
+    display: block;
+}
+.stat-val {
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: #38bdf8;
+    display: block;
+    margin-top: 2px;
+}
+.stat-sub {
+    font-size: 7pt;
+    color: #cbd5e1;
+    display: block;
+    margin-top: 1px;
+}
+.section-header {
+    background-color: #e2e8f0;
+    border-right: 5px solid #0284c7;
+    padding: 8px 12px;
+    margin: 20px 0 10px 0;
+    page-break-after: avoid;
+}
+.ltr-body .section-header {
+    border-right: none;
+    border-left: 5px solid #0284c7;
+}
+.section-header h2 {
+    margin: 0;
+    font-size: 12.5pt;
+    color: #0f172a;
+    font-weight: bold;
+}
+h3 {
+    font-size: 10.2pt;
+    color: #0369a1;
+    margin: 14px 0 6px 0;
+    font-weight: bold;
+    page-break-after: avoid;
+}
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    background-color: #ffffff;
+    font-size: 8.5pt;
+}
+table.data-table th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 7px 8px;
+    border: 1px solid #0f172a;
+    text-align: right;
+}
+.ltr-body table.data-table th,
+.ltr-body table.data-table td {
+    text-align: left;
+}
+table.data-table td {
+    padding: 6px 8px; border: 1px solid #cbd5e1;
+    border-bottom: 2.5px solid #0ea5e9;
+    vertical-align: top;
+    text-align: right;
+}
+table.data-table tr:nth-child(even) td {
+    background-color: #f1f5f9;
+}
+table.data-table tr {
+    page-break-inside: avoid;
+}
+.en-sub {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    display: block;
+    color: #475569;
+    font-size: 8pt;
+    margin-top: 3px;
+    padding-top: 2px;
+    border-top: 1px dotted #cbd5e1;
+}
+.en-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-weight: bold;
+    color: #0f172a;
+}
+.clue-badge {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 7.5pt;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.callout-box {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0ea5e9;
+    padding: 10px 12px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+}
+.math {
+    font-family: 'DejaVu Serif', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: bold;
+    color: #0f172a;
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+.code-block {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin: 6px 0 0 0;
+    white-space: pre-wrap;
+}
+.wd-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 5px;
+    margin-right: 5px;
+    vertical-align: top;
+    border: 1px solid #475569;
+}
+.example-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 9px 12px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+}
+.example-title {
+    font-weight: bold;
+    color: #0369a1;
+    font-size: 9.2pt;
+    margin-bottom: 4px;
+}
+ul.clean-list {
+    margin: 4px 0 8px 0;
+    padding-right: 18px;
+}
+.ltr-body ul.clean-list {
+    padding-right: 0;
+    padding-left: 18px;
+}
+ul.clean-list li {
+    margin-bottom: 4px;
+}
+</style>
+<style>.hero-banner{margin-top:0!important;padding-top:50px!important}body{padding:0 12px 110px!important;margin-top:0!important}</style>
+</head>
+<body dir="rtl">
+
+<div class="hero-banner">
+    <div class="hero-kicker">ASSIUT NATIONAL UNIVERSITY | جامعة أسيوط الأهلية | IT101 — IT FUNDAMENTALS</div>
+    <h1 class="hero-title">كبسولة الفاينل الشاملة 50/50 (النسخة الثنائية اللغة)</h1>
+    <p class="hero-subtitle">مرجع شامل لكل معلومة ومصطلح ورقم ومعادلة في المنهج (عربي + إنجليزي سطراً بسطر) — بدون أي اختصار — لغة C: أول 5 شرائح فقط</p>
+    <table class="stats-table">
+        <tr>
+            <td class="stat-cell">
+                <span class="stat-label">GRADING / الدرجات</span>
+                <span class="stat-val">50% Final</span>
+                <span class="stat-sub">20% Mid + 10% Quizzes + 20% Practical</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">PORTS / المنافذ</span>
+                <span class="stat-val">USB 127 / FW 63</span>
+                <span class="stat-sub">USB (2–4 ports) | FireWire (63 devices)</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">BYTE / البايت</span>
+                <span class="stat-val">8 Bits</span>
+                <span class="stat-sub">Represents 256 characters (2⁸)</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">C LANGUAGE / لغة C</span>
+                <span class="stat-val">1972 (UNIX)</span>
+                <span class="stat-sub">Dennis Ritchie at Bell Labs</span>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="section-header">
+    <h2>1. قاموس الكلمات المفتاحية للامتحان (Exact Keywords &amp; Definitions)</h2>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:20%;">المصطلح / Term</th>
+            <th style="width:56%;">المعنى الدقيق (عربي / English)</th>
+            <th style="width:24%;">الكلمة المفتاحية / Clue</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><span class="en-inline">Computer</span></td>
+            <td>جهاز إلكتروني يعمل تحت تحكم تعليمات مخزنة في ذاكرته؛ يقبل البيانات ويعالجها إلى معلومات وينتج ويخزن النتائج.<span class="en-sub">Electronic device operating under control of instructions stored in its own memory; accepts data, processes it into information, produces and stores results.</span></td>
+            <td><span class="clue-badge">Electronic device / stored instructions</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Data vs. Information</span></td>
+            <td>البيانات هي حقائق وأرقام ورموز خام؛ المعلومات هي بيانات منظمة وذات معنى ومفيدة.<span class="en-sub">Data: raw facts, figures, and symbols. Information: data that is organized, meaningful, and useful.</span></td>
+            <td><span class="clue-badge">raw facts / organized, meaningful, useful</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Hardware &amp; Software</span></td>
+            <td>العتاد: المكونات المادية للكمبيوتر (الملحقات، المعالج، الأقراص، الأجهزة الميكانيكية والكهربائية). البرمجيات: سلسلة تعليمات تخبر الكمبيوتر بما يفعله.<span class="en-sub">Hardware: physical components (peripherals, CPU, disk drives, mechanical/electrical devices). Software (Program): series of instructions telling computer what to do.</span></td>
+            <td><span class="clue-badge">Physical components / series of instructions</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Programmer vs. User</span></td>
+            <td>المبرمج: شخص يحل المشكلات بكتابة واختبار البرامج وتطوير الخوارزميات. المستخدم: أي شخص يستخدم البرنامج.<span class="en-sub">Programmer: solves problems by writing/testing programs (application or system software). User: any person who uses a program.</span></td>
+            <td><span class="clue-badge">Writes &amp; tests programs / uses a program</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">System Unit (Chassis)</span></td>
+            <td>الصندوق الذي يحتوي على المكونات الإلكترونية للكمبيوتر المستخدمة لمعالجة البيانات (يُسمى أحياناً الهيكل).<span class="en-sub">Case that contains electronic components of the computer used to process data (sometimes called the chassis).</span></td>
+            <td><span class="clue-badge">Case / electronic components / chassis</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Chip, DIP &amp; PGA</span></td>
+            <td>الشريحة: قطعة صغيرة من مادة شبه موصلة محفور عليها دوائر متكاملة. حزمة DIP تحمل شرائح الذاكرة؛ حزمة PGA تحمل شرائح المعالج.<span class="en-sub">Chip: small piece of semi-conducting material with integrated circuits etched. DIP (Dual Inline Packages) holds memory chips; PGA (Pin Grid Array) holds processor chips.</span></td>
+            <td><span class="clue-badge">Semi-conducting / DIP=memory / PGA=processor</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">CPU (Processor)</span></td>
+            <td>عقل الكمبيوتر: يفسر وينفذ التعليمات الأساسية، ويحتوي على سجلات (Registers)، ويتكون من وحدة التحكم (CU) ووحدة الحساب والمنطق (ALU).<span class="en-sub">"Brain" of computer; interprets and carries out basic instructions; contains registers; consists of Control Unit (CU) and Arithmetic Logic Unit (ALU).</span></td>
+            <td><span class="clue-badge">Brain / interprets &amp; carries out / CU + ALU</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">CU vs. ALU</span></td>
+            <td>وحدة التحكم (CU) توجه وتنسق العمليات في الكمبيوتر. وحدة الحساب والمنطق (ALU) تنفذ العمليات الحسابية والمقارنة والمنطقية.<span class="en-sub">Control Unit (CU) directs and coordinates operations in computer. Arithmetic Logic Unit (ALU) performs arithmetic, comparison, and logical operations.</span></td>
+            <td><span class="clue-badge">Coordinates operations / arithmetic &amp; logical</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Machine Cycle &amp; Pipelining</span></td>
+            <td>دورة الآلة: 4 عمليات للمعالج (Fetch, Decode, Execute, Store). خط الأنابيب: يبدأ المعالج بجلب التعليمة الثانية قبل إكمال دورة الأولى لتسريع المعالجة.<span class="en-sub">Machine cycle: four operations of the CPU. Pipelining: CPU begins fetching second instruction before completing machine cycle for first instruction.</span></td>
+            <td><span class="clue-badge">Four operations / fetching before completing</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Memory &amp; Address</span></td>
+            <td>الذاكرة: شرائح على اللوحة الأم تخزن البيانات. يُخزن كل بايت في موقع فريد يُسمى عنواناً (Address) مثل مقاعد القطار (284).<span class="en-sub">Memory: chips on motherboard storing data. Each byte stored in unique location called an address, similar to addresses on a passenger train.</span></td>
+            <td><span class="clue-badge">unique location called an address</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Volatile vs. Nonvolatile</span></td>
+            <td>المتطايرة تفقد البيانات عند فصل الكهرباء (مثل معظم RAM). غير المتطايرة لا تفقد البيانات عند فصل الكهرباء (مثل ROM و MRAM).<span class="en-sub">Volatile: lost when computer's power is turned off (most RAM). Nonvolatile: NOT lost when power is turned off (ROM, MRAM).</span></td>
+            <td><span class="clue-badge">Lost when power is turned off / NOT lost</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Access Time</span></td>
+            <td>الزمن الذي يستغرقه المعالج لقراءة البيانات من الذاكرة، ويُقاس بالنانو ثانية (ns).<span class="en-sub">Amount of time it takes processor to read data from memory, measured in nanoseconds (ns).</span></td>
+            <td><span class="clue-badge">Time to read data / nanoseconds (ns)</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Adapter Card &amp; Expansion Slot</span></td>
+            <td>بطاقة التوسعة تحسّن وحدة النظام أو توفر توصيلات للملحقات. فتحة التوسعة هي مقبس على اللوحة الأم يحمل البطاقة.<span class="en-sub">Adapter (Expansion) Card: enhances system unit or provides connections to peripherals. Expansion Slot: opening/socket on motherboard that holds an adapter card.</span></td>
+            <td><span class="clue-badge">Enhances system unit / socket on motherboard</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Plug and Play vs. Hot Plugging</span></td>
+            <td>التوصيل والتشغيل: يهيئ الكمبيوتر البطاقات تلقائياً عند تثبيتها. التبديل الساخن: إدخال وإزالة البطاقات أثناء تشغيل الكمبيوتر.<span class="en-sub">Plug and Play: computer automatically configures cards/devices as you install them. Hot Plugging: insert and remove cards while computer is running.</span></td>
+            <td><span class="clue-badge">Automatically configures / while running</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">PC Card vs. Flash Memory Card</span></td>
+            <td>بطاقة PC تضيف ذاكرة وصوت ومودم للحواسيب المحمولة. بطاقة الذاكرة الوميضية تنقل البيانات من الأجهزة المحمولة إلى المكتبية.<span class="en-sub">PC card: adds memory, sound, modem to notebook computers. Flash memory card: allows users to transfer data from mobile devices to desktop computers.</span></td>
+            <td><span class="clue-badge">Notebook capabilities / transfer from mobile</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Port vs. Connector</span></td>
+            <td>المنفذ يربط الأجهزة الخارجية بوحدة النظام. الموصل يربط الكابل بالجهاز الطرفي.<span class="en-sub">Port connects external devices to system unit. Connector joins cable to peripheral.</span></td>
+            <td><span class="clue-badge">External devices / cable to peripheral</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Bus, System Bus &amp; Expansion Bus</span></td>
+            <td>الناقل: قناة تسمح للأجهزة بالتواصل. ناقل النظام يربط المعالج بـ RAM. ناقل التوسعة يربط المعالج بالملحقات.<span class="en-sub">Bus: channel allowing devices to communicate. System bus connects processor and RAM. Expansion bus allows processor to communicate with peripherals.</span></td>
+            <td><span class="clue-badge">Channel / processor and RAM / peripherals</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Bus Width &amp; Word Size</span></td>
+            <td>عرض الناقل يحدد عدد البتات المنقولة في المرة الواحدة. حجم الكلمة هو عدد البتات التي يفسرها المعالج وينفذها في وقت واحد.<span class="en-sub">Bus width: determines number of bits transmitted at one time. Word size: number of bits processor can interpret and execute at a given time.</span></td>
+            <td><span class="clue-badge">Bits transmitted / interpret and execute</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Bay (Drive Bay)</span></td>
+            <td>مساحة مفتوحة داخل وحدة النظام تُستخدم لتركيب معدات إضافية؛ تحمل عادةً محركات الأقراص (مثل DVD و CD و Floppy و Zip).<span class="en-sub">Open area inside system unit used to install additional equipment; drive bays typically hold disk drives.</span></td>
+            <td><span class="clue-badge">Open area inside system unit / disk drives</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Bit &amp; Byte</span></td>
+            <td>البت: رقم ثنائي (0=OFF أو 1=ON). البايت: 8 بتات مجمعة كوحدة توفر تركيبات لتمثيل 256 حرفاً (أرقام، أحرف كبيرة وصغيرة، علامات ترقيم).<span class="en-sub">Bit: binary digit (0=OFF, 1=ON). Byte: 8 bits grouped as a unit providing combinations to represent 256 characters.</span></td>
+            <td><span class="clue-badge">Binary digit / 8 bits / 256 characters</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">ASCII, EBCDIC &amp; Unicode</span></td>
+            <td>أنظمة الترميز الثلاثة: ASCII و EBCDIC، ونظام Unicode القادر على تمثيل جميع لغات العالم.<span class="en-sub">Three popular coding systems: ASCII, EBCDIC, and Unicode (coding scheme capable of representing all languages of the world).</span></td>
+            <td><span class="clue-badge">Coding systems / all languages (Unicode)</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">GUI, Utility &amp; Suite</span></td>
+            <td>GUI: التفاعل باستخدام الرسوم والأيقونات. البرامج الخدمية: مهام الصيانة والإدارة. الحزمة (Suite): تطبيقات شائعة مجمعة كوحدة واحدة.<span class="en-sub">GUI: interact using graphics and icons. Utility Programs: maintenance-type tasks. Suite: popular software applications bundled together as a single unit.</span></td>
+            <td><span class="clue-badge">Graphics &amp; icons / maintenance / bundled</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Source Code &amp; Open Source</span></td>
+            <td>الكود المصدري قابل للتعديل ويكتبه المبرمج (ملفات .exe/.app هي كود آلة فقط). المصدر المفتوح يتيح الكود للجميع مع حق التعديل مجاناً (مثل Linux و GitHub).<span class="en-sub">Source code is editable (.exe/.app are machine code). Open Source gives source code (GitHub) with right to modify and no licenses (led to Linux).</span></td>
+            <td><span class="clue-badge">Editable / right to modify / no licenses</span></td>
+        </tr>
+        <tr>
+            <td><span class="en-inline">Divide-and-Conquer &amp; Structured Programming</span></td>
+            <td>فرق تسد: تقسيم المشكلة الكبيرة إلى وحدات أصغر (Modules). البرمجة المهيكلة: تستخدم Sequence و Decision و Loop وتمنع Unconditional Branch (Goto).<span class="en-sub">Divide-and-conquer: break large problem into smaller problems (modules). Structured programming: uses sequence, decision, loop; forbids unconditional branch.</span></td>
+            <td><span class="clue-badge">Modules / forbids unconditional branch</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>2. جداول المقارنات الكاملة والأنظمة (Full Comparison Tables &amp; Systems)</h2>
+</div>
+
+<h3>أ. فئات الحواسيب السبعة (Categories of Computers)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:26%;">الفئة / Category</th>
+            <th style="width:74%;">الوصف والمواصفات الدقيقة (عربي / English)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">1. Desktop Computer</span></td><td>حاسوب شخصي مصمم لتوضع مكوناته على المكتب أو تحته. أشهر سلسلتين: PC ومتوافقاته (نظام Windows) و Apple Macintosh (نظام Mac OS).<span class="en-sub">Personal computer designed so all components fit on or under a desk or table. Two popular series: PC &amp; compatibles (Windows OS) and Apple Macintosh (Mac OS).</span></td></tr>
+        <tr><td><span class="en-inline">2. Notebook Computer (Laptop)</span></td><td>حاسوب محمول يزن بين 2.5 و 8 باوند (1.13 إلى 3.63 كجم). وحدة النظام به تضم اللوحة الأم والمعالج والذاكرة والكيبورد والسماعات والشاشة.<span class="en-sub">Mobile computer weighing between 2.5 and 8 pounds (1.13 and 3.63 kg). System unit holds motherboard, processor, memory, keyboard, speakers, and display.</span></td></tr>
+        <tr><td><span class="en-inline">3. Tablet PC</span></td><td>حاسوب لوحي محمول مزود بمنافذ مثل FireWire و USB و IrDA وفتحة PC Card وميكروفون وسماعة مدمجة (ويتيح الكتابة بقلم Stylus).<span class="en-sub">Mobile computer equipped with FireWire port, USB ports, IrDA port, PC Card slot, headset/mic jacks, built-in microphone and speaker.</span></td></tr>
+        <tr><td><span class="en-inline">4. PDA (Mobile Device)</span></td><td>مساعد رقمي شخصي يوفر وظائف المنظم الشخصي: التقويم، دفتر المواعيد، دفتر العناوين، الآلة الحاسبة، والمفكرة.<span class="en-sub">Mobile device providing personal organizer functions: Calendar, Appointment book, Address book, Calculator, Notepad.</span></td></tr>
+        <tr><td><span class="en-inline">5. Midrange Server</span></td><td>خادم قوي وكبير الحجم يدعم حتى بضعة آلاف من الحواسيب المتصلة.<span class="en-sub">Powerful, large computer that supports up to a few thousand computers.</span></td></tr>
+        <tr><td><span class="en-inline">6. Mainframe Computer</span></td><td>حاسوب قوي جداً ومكلف يدعم آلاف الحواسيب.<span class="en-sub">Very powerful, expensive computer that supports thousands of computers.</span></td></tr>
+        <tr><td><span class="en-inline">7. Supercomputer</span></td><td>أسرع وأقوى وأغلى حاسوب؛ يُستخدم للتطبيقات التي تتطلب حسابات رياضية معقدة.<span class="en-sub">The fastest, most powerful, most expensive computer; used for applications requiring complex mathematical calculations.</span></td></tr>
+    </tbody>
+</table>
+
+<h3>ب. الشبكات والإنترنت والويب وعناصر نظام المعلومات الخمسة</h3>
+<div class="callout-box">
+    <ul class="clean-list">
+        <li><strong>الشبكة (Network):</strong> مجموعة حواسيب وأجهزة متصلة معاً عبر أجهزة اتصال (مثل المودم) ووسائط اتصال (كابلات، خطوط هاتف، أقمار صناعية، راديو خلوي) لمشاركة الموارد والعتاد وتوفير الوقت والمال. الخادم (<strong>Server</strong>) يدير موارد الشبكة؛ العميل (<strong>Client</strong>) يصل إليها.<span class="en-sub">Collection of computers/devices connected via communications devices &amp; media to share resources and save time/money. Server manages resources; Client accesses them.</span></li>
+        <li><strong>الإنترنت والويب (Internet &amp; WWW):</strong> الإنترنت شبكة عالمية تربط ملايين الحواسيب. الاستخدامات الستة: (1) الاتصالات (Communications)، (2) المعلومات (Information)، (3) التسوق (Shopping)، (4) البنوك والاستثمار (Banking &amp; Investing)، (5) الفصول الدراسية (Classes)، (6) الترفيه (Entertainment). الويب (WWW) يضم مليارات المستندات (Web pages)، والموقع (Web site) مجموعة صفحات مترابطة.<span class="en-sub">Internet: worldwide collection of networks. WWW: billions of Web pages. Web site: collection of related Web pages.</span></li>
+        <li><strong>عناصر نظام المعلومات الخمسة (5 Elements of IS):</strong> People (الأشخاص)، Procedures (الإجراءات)، Data (البيانات)، Software (البرمجيات)، Hardware (العتاد).<span class="en-sub">Flow: (1) People develop procedures → (2) use software to enter data into hardware → (3) software processes data &amp; directs hardware to store/output information.</span></li>
+    </ul>
+</div>
+
+<h3>ج. دورة معالجة المعلومات (5 مراحل) ووحدات قياس الذاكرة</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>الوحدة / Term</th>
+            <th>الاختصار</th>
+            <th>الحجم التقريبي / Approximate Size</th>
+            <th style="width:45%;">دورة معالجة المعلومات الخمس (IPC)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">Kilobyte</span></td><td><span class="en-inline">KB or K</span></td><td>ألف بايت / ~1 thousand bytes</td><td rowspan="4" style="vertical-align:middle; background-color:#f8fafc;"><strong>1. الإدخال (Input)</strong><br>↓<br><strong>2. المعالجة (Process)</strong><br>↓<br><strong>3. الإخراج (Output) &amp; 4. التخزين (Storage)</strong><br>↓<br><strong>5. الاتصال (Communication)</strong><span class="en-sub">Feeds back to Input for continuous processing.</span></td></tr>
+        <tr><td><span class="en-inline">Megabyte</span></td><td><span class="en-inline">MB</span></td><td>مليون بايت / ~1 million bytes</td></tr>
+        <tr><td><span class="en-inline">Gigabyte</span></td><td><span class="en-inline">GB</span></td><td>مليار بايت / ~1 billion bytes</td></tr>
+        <tr><td><span class="en-inline">Terabyte</span></td><td><span class="en-inline">TB</span></td><td>تريليون بايت / ~1 trillion bytes</td></tr>
+    </tbody>
+</table>
+
+<h3>د. مقارنة أنواع الذاكرة العشوائية (DRAM vs. SRAM vs. MRAM)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:16%;">وجه المقارنة</th>
+            <th style="width:28%;">Dynamic RAM (DRAM)</th>
+            <th style="width:28%;">Static RAM (SRAM)</th>
+            <th style="width:28%;">Magnetoresistive RAM (MRAM)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>الآلية (Mechanism)</strong></td><td>تخزن كل بت في مكثف منفصل داخل الدائرة المتكاملة.<span class="en-sub">Separate capacitor within an IC.</span></td><td>تستخدم دوائر القفل ثنائية الاستقرار.<span class="en-sub">Bistable latching circuitry.</span></td><td>تستخدم الحالات المغناطيسية لتخزين البيانات.<span class="en-sub">Magnetic states to store data.</span></td></tr>
+        <tr><td><strong>التطاير (Volatility)</strong></td><td>متطايرة: تفقد البيانات عند فصل الطاقة.<span class="en-sub">Volatile (lost when power off).</span></td><td>متطايرة: تفقد البيانات عند فصل الطاقة.<span class="en-sub">Volatile (lost when power off).</span></td><td>غير متطايرة: تحتفظ بالبيانات عند فصل الطاقة.<span class="en-sub">Non-Volatile (retains data).</span></td></tr>
+        <tr><td><strong>التحديث والطاقة</strong></td><td>تحتاج للتحديث آلاف المرات في الثانية.<span class="en-sub">Needs refresh thousands of times/sec.</span></td><td>لا تحتاج لتحديث طالما الطاقة متوفرة.<span class="en-sub">No refresh required.</span></td><td>استهلاك طاقة منخفض، أكثر استقراراً ومتانة.<span class="en-sub">Low power, stable &amp; durable.</span></td></tr>
+        <tr><td><strong>السرعة والكثافة</strong></td><td>كثافة أعلى من SRAM (تخزين أكبر في مساحة أصغر).<span class="en-sub">Higher density than SRAM.</span></td><td>زمن وصول أسرع من DRAM؛ كثافة أقل.<span class="en-sub">Faster access; lower density.</span></td><td>أسرع من Flash التقليدية؛ كثافة عالية.<span class="en-sub">Faster than Flash; high density.</span></td></tr>
+        <tr><td><strong>التكلفة والاستخدام</strong></td><td>أرخص للبت؛ الذاكرة الرئيسية (Main memory).<span class="en-sub">Cheaper per bit; main memory.</span></td><td>أغلى من DRAM؛ ذاكرة الكاش (L1, L2, L3).<span class="en-sub">More expensive; CPU cache.</span></td><td>أغلى؛ الأنظمة المدمجة والمحمولة.<span class="en-sub">More expensive; embedded/mobile.</span></td></tr>
+    </tbody>
+</table>
+
+<h3>هـ. أنواع ROM الثلاثة ومستويات الكاش (Cache)</h3>
+<h3>أنواع ROM الثلاثة (غير متطايرة — 3 ROM Types)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">نوع ROM / Type</th>
+            <th style="width:72%;">الوصف (عربي / English)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">Firmware</span></td><td>شرائح مصنّعة ببيانات وتعليمات مكتوبة بشكل دائم.<span class="en-sub">Permanently written data and instructions.</span></td></tr>
+        <tr><td><span class="en-inline">PROM</span></td><td>شريحة ROM فارغة يمكن للمبرمج الكتابة عليها بشكل دائم.<span class="en-sub">Blank ROM chip written permanently by a programmer.</span></td></tr>
+        <tr><td><span class="en-inline">EEPROM</span></td><td>نوع من PROM يحتوي على كود دقيق (microcode) يمكن مسحه كهربائياً.<span class="en-sub">Type of PROM containing microcode that can be erased electrically.</span></td></tr>
+    </tbody>
+</table>
+
+<h3>مستويات الكاش (Cache Levels)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">المستوى / Level</th>
+            <th style="width:72%;">الموقع والخصائص (عربي / English)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">L1 Cache</span></td><td>مدمجة مباشرة داخل المعالج.<span class="en-sub">Built directly into the processor.</span></td></tr>
+        <tr><td><span class="en-inline">L2 Cache</span></td><td>أبطأ من L1 لكن سعتها أكبر (و <span class="en-inline">L2 Advanced Transfer Cache</span> أسرع ومبنية مباشرة على شريحة المعالج).<span class="en-sub">Slower than L1, larger capacity (L2 Advanced Transfer Cache is faster, built directly on the processor chip).</span></td></tr>
+        <tr><td><span class="en-inline">L3 Cache</span></td><td>منفصلة عن المعالج على اللوحة الأم (توجد فقط مع L2 advanced transfer cache).<span class="en-sub">Separate from the processor chip on the motherboard (only present with L2 advanced transfer cache).</span></td></tr>
+    </tbody>
+</table>
+
+<h3>و. ألوان هاردات WD السبعة بالكامل (WD Hard Drive Colors)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:18%;">اللون / Color</th>
+            <th style="width:32%;">الغرض / Purpose</th>
+            <th style="width:50%;">المميزات / Features</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="wd-dot" style="background:#2563eb;"></span><span class="en-inline">Blue</span></td><td>استخدام عام / General-purpose</td><td>أداء وموثوقية متوازنان / Balanced performance &amp; reliability</td></tr>
+        <tr><td><span class="wd-dot" style="background:#16a34a;"></span><span class="en-inline">Green</span></td><td>صديق للبيئة / Eco-friendly</td><td>استهلاك طاقة منخفض وتشغيل هادئ / Low power, quiet operation</td></tr>
+        <tr><td><span class="wd-dot" style="background:#0f172a;"></span><span class="en-inline">Black</span></td><td>أداء عالٍ / High-performance</td><td>مصمم للتطبيقات المتطلبة / Demanding applications</td></tr>
+        <tr><td><span class="wd-dot" style="background:#dc2626;"></span><span class="en-inline">Red</span></td><td>التخزين الشبكي / NAS</td><td>محسّن لأنظمة RAID والتشغيل المستمر / RAID &amp; continuous operation</td></tr>
+        <tr><td><span class="wd-dot" style="background:#ca8a04;"></span><span class="en-inline">Gold</span></td><td>المؤسسات / Enterprise</td><td>موثوقية عالية للتطبيقات الحرجة / High reliability for critical apps</td></tr>
+        <tr><td><span class="wd-dot" style="background:#7e22ce;"></span><span class="en-inline">Purple</span></td><td>المراقبة / Surveillance</td><td>محسّن لكاميرات المراقبة الأمنية / Optimized for security cameras</td></tr>
+        <tr><td><span class="wd-dot" style="background:#334155;"></span><span class="en-inline">Black2</span></td><td>حل القرص المزدوج / Dual drive</td><td>يجمع بين SSD و HDD معاً / Combines SSD and HDD</td></tr>
+    </tbody>
+</table>
+
+<h3>ز. المنافذ (Ports) وأنواع بطاقات التوسعة الـ 14 (Adapter Cards)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:22%;">نوع المنفذ / Port</th>
+            <th style="width:45%;">آلية العمل والوصف</th>
+            <th style="width:33%;">الأجهزة والأنواع</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">Serial Port</span></td><td>ينقل بتاً واحداً من البيانات في المرة الواحدة.<span class="en-sub">Transmits one bit at a time.</span></td><td>الماوس، الكيبورد، المودم (بطيئة السرعة).</td></tr>
+        <tr><td><span class="en-inline">Parallel Port</span></td><td>يربط الأجهزة التي تنقل أكثر من بت في المرة الواحدة.<span class="en-sub">Transfers more than one bit at a time.</span></td><td>الطابعات (Printers).</td></tr>
+        <tr><td><span class="en-inline">USB Port</span></td><td>يربط حتى <strong>127</strong> ملحقاً مختلفاً بموصل واحد عبر سلسلة (Daisy chain).</td><td>عادة <strong>2 إلى 4</strong> منافذ بالكمبيوتر.</td></tr>
+        <tr><td><span class="en-inline">FireWire Port</span></td><td>منفذ خاص عالي السرعة يربط حتى <strong>63</strong> جهازاً طرفياً مختلفاً.</td><td>كاميرات الفيديو الرقمية والملحقات المتخصصة.</td></tr>
+        <tr><td><span class="en-inline">Special-Purpose</span></td><td>تربط ملحقات متخصصة أو تنقل البيانات لأجهزة لاسلكية.</td><td>FireWire, MIDI, SCSI, IrDA (Infrared), Bluetooth.</td></tr>
+    </tbody>
+</table>
+
+<h3>أنواع بطاقات التوسعة الـ 14 (14 Types of Adapter Cards)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:8%;">#</th>
+            <th style="width:28%;">بطاقة التوسعة / Card</th>
+            <th style="width:64%;">الوظيفة / الأجهزة المرتبطة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><span class="en-inline">Accelerator</span></td><td>تزيد سرعة المعالج / Increases processor speed</td></tr>
+        <tr><td>2</td><td><span class="en-inline">Disk controller</span></td><td>تربط محركات الأقراص / Connects disk drives</td></tr>
+        <tr><td>3</td><td><span class="en-inline">Game</span></td><td>تربط عصا التحكم (joystick)</td></tr>
+        <tr><td>4</td><td><span class="en-inline">I/O</span></td><td>تربط أجهزة الإدخال والإخراج (كالطابعة والماوس، يجري إيقافها لدعم اللوحات الحديثة لها)</td></tr>
+        <tr><td>5</td><td><span class="en-inline">Interface</span></td><td>تربط ملحقات أخرى (mouse, CD, DVD, scanner)</td></tr>
+        <tr><td>6</td><td><span class="en-inline">MIDI</span></td><td>تربط الآلات الموسيقية / Musical instruments</td></tr>
+        <tr><td>7</td><td><span class="en-inline">Modem</span></td><td>تربط حواسيب عبر الهاتف أو الكابل</td></tr>
+        <tr><td>8</td><td><span class="en-inline">Network</span></td><td>تربط حواسيب وملحقات أخرى</td></tr>
+        <tr><td>9</td><td><span class="en-inline">PC-to-TV converter</span></td><td>تربط التلفاز / Connects a television</td></tr>
+        <tr><td>10</td><td><span class="en-inline">Sound</span></td><td>تربط السماعات أو الميكروفون</td></tr>
+        <tr><td>11</td><td><span class="en-inline">TV tuner</span></td><td>تعرض قنوات التلفاز على الشاشة</td></tr>
+        <tr><td>12</td><td><span class="en-inline">USB</span></td><td>تربط أجهزة USB 2.0</td></tr>
+        <tr><td>13</td><td><span class="en-inline">Video</span></td><td>تربط الشاشة / Connects a monitor</td></tr>
+        <tr><td>14</td><td><span class="en-inline">Video capture</span></td><td>تربط كاميرا الفيديو (camcorder)</td></tr>
+    </tbody>
+</table>
+
+<h3>ح. البرمجيات، المترجمات، الأخطاء وحالات إنهاء البرامج في نظام التشغيل</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">المقارنة</th>
+            <th style="width:38%;">الطرف الأول</th>
+            <th style="width:38%;">الطرف الثاني</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">System vs. Application</span></td><td><strong>برمجيات النظام:</strong> تتحكم في عمليات الكمبيوتر وأجهزته (OS + Utility Programs).</td><td><strong>برمجيات التطبيقات:</strong> تؤدي مهام محددة للمستخدمين (Word, Spreadsheet, Database, Presentation).</td></tr>
+        <tr><td><span class="en-inline">Compiled vs. Interpreted</span></td><td><strong>المترجمة (Compiled):</strong> تحول الكود المصدري إلى كود هدف مرة واحدة وتُنفذ بسرعة (كترجمة كتاب).</td><td><strong>المفسرة (Interpreted):</strong> تولد كود الآلة فوراً أثناء التشغيل (كمترجم فوري)؛ أبطأ لكن بدون خطوة ترجمة.</td></tr>
+        <tr><td><span class="en-inline">Syntax vs. Logic Error</span></td><td><strong>خطأ صياغة (Syntax):</strong> مخالفة قواعد لغة البرمجة (مثل نسيان الفاصلة المنقوطة <code>;</code>).</td><td><strong>خطأ منطقي (Logic / Runtime):</strong> يسبب مخرجات خاطئة أو تعطل البرنامج أثناء التشغيل (مثل القسمة على صفر).</td></tr>
+    </tbody>
+</table>
+
+<h3>حالات إنهاء البرامج في نظام التشغيل (OS Program Termination States)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">حالة الإنهاء / State</th>
+            <th style="width:72%;">سلوك نظام التشغيل / OS Behavior</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">Normal Exit</span></td><td>يغلق المستخدم البرنامج طبيعياً فيستعيد نظام التشغيل الموارد المشتركة والذاكرة (RAM).</td></tr>
+        <tr><td><span class="en-inline">Abnormal Exit</span></td><td>البرنامج "لا يستجيب" (Not responding)؛ يوقفه النظام قسرياً ويستعيد RAM عبر Task Manager (Windows) أو Activity Monitor (Mac).</td></tr>
+        <tr><td><span class="en-inline">Out of Memory</span></td><td>يطلب البرنامج RAM إضافية غير متوفرة؛ يرفض النظام الطلب ويُظهر البرنامج رسالة خطأ.</td></tr>
+        <tr><td><span class="en-inline">Memory Access Error</span></td><td>يحاول برنامج الوصول لذاكرة برنامج آخر (bug أو malware)؛ يحجبه النظام وقد ينهي البرنامج المخالف.</td></tr>
+        <tr><td><span class="en-inline">Reboot</span></td><td>يمسح كل البيانات من RAM ويعيد تشغيل نظام التشغيل من جديد لإصلاح تلف بايتات يديرها النظام.</td></tr>
+    </tbody>
+</table>
+
+<h3>ط. أدوات البرمجة، رموز مخطط التدفق الـ 9، تراكيب التحكم، ولغة C مقابل C++</h3>
+<h3>أدوات البرمجة الثلاث ورموز الـ Flowchart التسعة</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">الأداة / Tool</th>
+            <th style="width:76%;">الوصف والأسماء البديلة والملاحظات</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">1. Hierarchy Chart</span></td><td>يوضح ارتباط أجزاء البرنامج ببعضها. <strong>أسماؤه البديلة الأربعة:</strong> Structure charts, HIPO charts (Hierarchy plus Input-Process-Output), Top-down charts, VTOC charts (Visual Table of Contents).</td></tr>
+        <tr><td><span class="en-inline">2. Flowchart</span></td><td>يصور رسومياً الخطوات المنطقية (عيبه: يستغرق وقتاً وصعب التحديث، لكنه ممتاز للتوضيح والتعليم).<br><strong>الرموز التسعة:</strong> (1) Flowline ربط الرموز وتحديد الاتجاه &bull; (2) Terminal بداية/نهاية Start/End &bull; (3) Input/Output قراءة وعرض &bull; (4) Processing حسابات ومعالجة &bull; (5) Decision قرار منطقي Yes/No &bull; (6) Connector ربط خطوط التدفق &bull; (7) Offpage Connector استمرار في صفحة ثانية &bull; (8) Predefined Process مجموعة تعليمات لمهمة واحدة &bull; (9) Annotation معلومات إضافية.</td></tr>
+        <tr><td><span class="en-inline">3. Pseudocode</span></td><td>عبارات شبيهة بالإنجليزية مع مصطلحات برمجية؛ يفضله المحترفون مع Hierarchy charts لسهولة التحديث.</td></tr>
+    </tbody>
+</table>
+
+<h3>تراكيب التحكم الأربعة (4 Control Constructs)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">التركيب / Construct</th>
+            <th style="width:72%;">الوصف / Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">1. Sequence</span></td><td>تنفيذ التعليمات سطراً تلو الآخر دون تخطي.</td></tr>
+        <tr><td><span class="en-inline">2. Decision</span></td><td>مساران حسب الشرط (نعم / لا).</td></tr>
+        <tr><td><span class="en-inline">3. Looping</span></td><td>تكرار تنفيذ مجموعة من التعليمات.</td></tr>
+        <tr><td><span class="en-inline">4. Unconditional Branch</span></td><td>القفز (<em>Goto</em>) — <strong>ممنوع في البرمجة المهيكلة</strong>.</td></tr>
+    </tbody>
+</table>
+
+<h3>لغة C مقابل C++ (أول 5 شرائح فقط من محاضرات 8-9-10)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:22%;">وجه المقارنة</th>
+            <th style="width:39%;">لغة C</th>
+            <th style="width:39%;">لغة C++</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>النشأة والنوع</strong></td><td>مهيكلة، منخفضة المستوى نسبياً، قابلة للنقل (Portable)، موجزة؛ أنشأها <strong>Dennis Ritchie</strong> عام <strong>1972</strong> في <strong>Bell Labs</strong> لكتابة <strong>UNIX</strong>.</td><td>امتداد للغة C وبنفس الصياغة تقريباً.</td></tr>
+        <tr><td><strong>السرعة والمعيار</strong></td><td>سريعة (Compiled)، أساس للغات Java و C++ و Python و C#، ووضعت <strong>ANSI</strong> تعريفاً قياسياً موحداً لها.</td><td>ترث سرعة وصياغة لغة C.</td></tr>
+        <tr><td><strong>الفرق الرئيسي</strong></td><td>لا تدعم الكلاسات والكائنات (<strong>Classes &amp; Objects</strong>).</td><td><strong>تدعم الكلاسات والكائنات (OOP).</strong></td></tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>3. الأرقام والاختصارات والتفاصيل القاتلة (Numbers, Acronyms &amp; Traps)</h2>
+</div>
+
+<h3>أ. الأرقام والقياسات الحرجة (Critical Numbers &amp; Capacities)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:32%;">البند / Item</th>
+            <th style="width:68%;">القيمة / السعة (Value / Capacity)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">1 Byte</span></td><td>8 بت (256 تركيبة) / 8 bits (256 combinations)</td></tr>
+        <tr><td><span class="en-inline">USB</span></td><td>حتى <strong>127</strong> جهازاً (2–4 منافذ بالكمبيوتر)</td></tr>
+        <tr><td><span class="en-inline">FireWire</span></td><td>حتى <strong>63</strong> جهازاً</td></tr>
+        <tr><td><span class="en-inline">Zip® disk</span></td><td>يعادل <strong>170</strong> قرصاً مرناً</td></tr>
+        <tr><td><span class="en-inline">CD-ROM / RW</span></td><td><strong>673–768 MB</strong></td></tr>
+        <tr><td><span class="en-inline">DVD-ROM / +RW</span></td><td><strong>4.7–17.1 GB</strong></td></tr>
+        <tr><td><span class="en-inline">HDD vs. RAM</span></td><td>القرص الصلب: <strong>256 GB–1 TB</strong> مقابل RAM: <strong>4–16 GB</strong></td></tr>
+        <tr><td>رمشة العين / <span class="en-inline">Eye blink</span></td><td><strong>1/10</strong> ثانية (ينفذ الكمبيوتر خلالها حتى <strong>10 ملايين</strong> عملية)</td></tr>
+        <tr><td><span class="en-inline">ASCII</span></td><td>الحرف <strong>D</strong> = <code>01000100</code> | الرقم <strong>0</strong> = <code>00110000</code></td></tr>
+        <tr><td><span class="en-inline">EBCDIC</span></td><td>الرقم <strong>0</strong> = <code>11110000</code></td></tr>
+    </tbody>
+</table>
+
+<h3>ب. أزمنة الوصول (Access Time Units)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">الوحدة / Unit</th>
+            <th style="width:16%;">الاختصار</th>
+            <th style="width:22%;">القيمة</th>
+            <th style="width:38%;">ملاحظة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">Millisecond</span></td><td><span class="en-inline">ms</span></td><td><span class="math">10<sup>−3</sup> s</span></td><td>جزء من ألف من الثانية</td></tr>
+        <tr><td><span class="en-inline">Microsecond</span></td><td><span class="en-inline">µs</span></td><td><span class="math">10<sup>−6</sup> s</span></td><td>جزء من مليون من الثانية</td></tr>
+        <tr><td><span class="en-inline">Nanosecond</span></td><td><span class="en-inline">ns</span></td><td><span class="math">10<sup>−9</sup> s</span></td><td>وحدة قياس زمن الوصول للذاكرة</td></tr>
+        <tr><td><span class="en-inline">Picosecond</span></td><td><span class="en-inline">ps</span></td><td><span class="math">10<sup>−12</sup> s</span></td><td>جزء من تريليون من الثانية</td></tr>
+    </tbody>
+</table>
+
+<h3>ج. قاموس الاختصارات الكامل (Complete Acronyms)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">الاختصار / Acronym</th>
+            <th style="width:76%;">المعنى الكامل / Full Form</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">CPU</span></td><td>Central Processing Unit</td></tr>
+        <tr><td><span class="en-inline">CU</span></td><td>Control Unit</td></tr>
+        <tr><td><span class="en-inline">ALU</span></td><td>Arithmetic Logic Unit</td></tr>
+        <tr><td><span class="en-inline">DIP</span></td><td>Dual Inline Packages</td></tr>
+        <tr><td><span class="en-inline">PGA</span></td><td>Pin Grid Array</td></tr>
+        <tr><td><span class="en-inline">NAS</span></td><td>Network Attached Storage</td></tr>
+        <tr><td><span class="en-inline">USB</span></td><td>Universal Serial Bus</td></tr>
+        <tr><td><span class="en-inline">MIDI</span></td><td>Musical Instrument Digital Interface</td></tr>
+        <tr><td><span class="en-inline">SCSI</span></td><td>Small Computer System Interface</td></tr>
+        <tr><td><span class="en-inline">IrDA</span></td><td>Infrared Data Association</td></tr>
+        <tr><td><span class="en-inline">OS</span></td><td>Operating System</td></tr>
+        <tr><td><span class="en-inline">GUI</span></td><td>Graphical User Interface</td></tr>
+        <tr><td><span class="en-inline">ASCII</span></td><td>American Standard Code for Information Interchange</td></tr>
+        <tr><td><span class="en-inline">EBCDIC</span></td><td>Extended Binary Coded Decimal Interchange Code</td></tr>
+        <tr><td><span class="en-inline">HIPO</span></td><td>Hierarchy plus Input-Process-Output</td></tr>
+        <tr><td><span class="en-inline">VTOC</span></td><td>Visual Table of Contents</td></tr>
+        <tr><td><span class="en-inline">ANSI</span></td><td>American National Standards Institute</td></tr>
+        <tr><td><span class="en-inline">WWW</span></td><td>World Wide Web</td></tr>
+        <tr><td><span class="en-inline">PDA</span></td><td>Personal Digital Assistant</td></tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>4. دليل البوابات المنطقية وحل المسائل (Logic Gates &amp; Problem Solving)</h2>
+</div>
+
+<div class="callout-box" style="text-align:center;">
+    <strong>قوانين الجبر البولياني:</strong>
+    Associative: <span class="math">A + (B + C) = (A + B) + C</span> &nbsp;|&nbsp;
+    Distributive: <span class="math">A(B + C) = AB + AC</span> &nbsp;|&nbsp;
+    Commutative: <span class="math">A + B = B + A</span><br>
+    <strong>نظريات DeMorgan:</strong>
+    <span class="math">(A + B)' = A' · B'</span> &nbsp;&nbsp;و&nbsp;&nbsp;
+    <span class="math">(AB)' = A' + B'</span>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:18%;">البوابة / Gate</th>
+            <th style="width:28%;">المعادلة / Function</th>
+            <th style="width:16%;">المدخلات</th>
+            <th style="width:14%;">المخرج (X)</th>
+            <th style="width:24%;">القاعدة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="en-inline">AND</span></td><td><span class="math">X = A · B = AB</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 0, 0, 1</code></td><td>1 فقط إذا كلاهما 1</td></tr>
+        <tr><td><span class="en-inline">OR</span></td><td><span class="math">X = A + B</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 1, 1, 1</code></td><td>1 إذا أحدهما على الأقل 1</td></tr>
+        <tr><td><span class="en-inline">NOT (Inverter)</span></td><td><span class="math">X = A'</span></td><td><code>0, 1</code></td><td><code>1, 0</code></td><td>يعكس المدخل</td></tr>
+        <tr><td><span class="en-inline">Buffer</span></td><td><span class="math">X = A</span></td><td><code>0, 1</code></td><td><code>0, 1</code></td><td>نفس المدخل</td></tr>
+        <tr><td><span class="en-inline">NAND</span></td><td><span class="math">X = (AB)'</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 1, 1, 0</code></td><td>عكس AND</td></tr>
+        <tr><td><span class="en-inline">NOR</span></td><td><span class="math">X = (A + B)'</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 0, 0, 0</code></td><td>عكس OR</td></tr>
+        <tr><td><span class="en-inline">XOR</span></td><td><span class="math">X = A ⊕ B = A'B + AB'</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 1, 1, 0</code></td><td>1 عند الاختلاف، 0 عند التشابه</td></tr>
+        <tr><td><span class="en-inline">XNOR</span></td><td><span class="math">X = (A ⊕ B)' = A'B' + AB</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 0, 0, 1</code></td><td>1 عند التشابه، 0 عند الاختلاف</td></tr>
+    </tbody>
+</table>
+
+<h3>ملخص خطوات الحل السريعة للأمثلة الستة المحلولة (المحاضرات 4-5-6)</h3>
+
+<div class="example-card">
+    <div class="example-title">1. حساب الطوابع / Postage Stamps (طابع لكل 5 ورقات أو كسر)</div>
+    <div class="code-block">Read Sheets
+Set Stamps = Sheets / 5
+Round Stamps up to next whole number
+Display Stamps</div>
+</div>
+
+<div class="example-card">
+    <div class="example-title">2. اتجاه شوارع NYC المرقمة / NYC Streets Direction</div>
+    <div class="code-block">Get street
+If street is even Then Display Eastbound
+Else Display Westbound
+End If</div>
+</div>
+
+<div class="example-card">
+    <div class="example-title">3. متوسط درجات الفصل / Class Average</div>
+    <div class="code-block">Initialize Counter and Sum to 0
+Do While there are more data
+    Get next Grade
+    Add Grade to Sum
+    Increment Counter
+Loop
+Average = Sum / Counter
+Display Average</div>
+</div>
+
+<div class="example-card">
+    <div class="example-title">4. جذور المعادلة التربيعية / Quadratic Equation Roots (<span class="math">ax² + bx + c = 0</span>)</div>
+    <div class="code-block">Step 1: Input a, b, c
+Step 2: If a = 0, solve the linear equation bx + c = 0 (or report no/infinite solutions)
+Step 3: Otherwise, d = b*b - 4*a*c
+Step 4: If d < 0, print "No real roots"
+Step 5: Otherwise, calculate x1 = (-b + sqrt(d))/(2*a) and x2 = (-b - sqrt(d))/(2*a)
+Step 6: Print x1, x2</div>
+</div>
+
+<div class="example-card">
+    <div class="example-title">5. أكبر رقم من 3 أرقام / Largest of 3 Numbers (a, b, c)</div>
+    <div class="code-block">Declare a, b, c; Read a, b, c
+IF (a &gt; b) THEN
+    IF (a &gt; c) THEN Print a ELSE Print c ENDIF
+ELSE
+    IF (b &gt; c) THEN Print b ELSE Print c ENDIF
+ENDIF</div>
+</div>
+
+<div class="example-card">
+    <div class="example-title">6. مضاعفات الـ 5 بين 1 و 100 (شاملة 1 و 100) / Multiples of 5</div>
+    <div class="code-block">N = 1
+WHILE N &lt;= 100
+    IF N % 5 == 0 THEN Print N ENDIF
+    N = N + 1
+ENDWHILE</div>
+</div>
+
+<div class="callout-box" style="text-align:center;">
+    <strong>عوامل المقارنة (Relational Operators):</strong>
+    <span class="math">&gt;</span> (Greater than) &nbsp;|&nbsp;
+    <span class="math">&lt;</span> (Less than) &nbsp;|&nbsp;
+    <span class="math">=</span> (Equal to) &nbsp;|&nbsp;
+    <span class="math">&gt;=</span> (Greater or equal) &nbsp;|&nbsp;
+    <span class="math">&lt;=</span> (Less or equal) &nbsp;|&nbsp;
+    <span class="math">!=</span> (Not equal to)
+</div>
+
+</body>
+</html>

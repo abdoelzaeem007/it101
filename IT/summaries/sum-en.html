@@ -1,0 +1,676 @@
+<!-- PASTE ENGLISH HTML HERE -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>IT101 Final Capsule — English Edition</title>
+<style>
+@page {
+    size: A4;
+    margin: 16mm 14mm 18mm 14mm;
+    background-color: #f8fafc;
+    @bottom-left {
+        content: "IT101 — IT Fundamentals | Final Exam 50/50 Capsule";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+    }
+    @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+    }
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #f8fafc;
+}
+.hero-banner {
+    background-color: #0f172a;
+    color: #ffffff;
+    margin: -16mm -14mm 18px -14mm;
+    padding: 24px 14mm 20px 14mm;
+    border-bottom: 5px solid #0ea5e9;
+}
+.hero-kicker {
+    font-size: 8pt;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.hero-title {
+    font-size: 20pt;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    line-height: 1.25;
+}
+.hero-subtitle {
+    font-size: 9.5pt;
+    color: #cbd5e1;
+    margin: 0 0 14px 0;
+}
+.stats-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px 0;
+    margin: 0 -8px;
+}
+.stat-cell {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 10px;
+    width: 25%;
+    vertical-align: top;
+}
+.stat-label {
+    font-size: 6.8pt;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: bold;
+    display: block;
+}
+.stat-val {
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: #38bdf8;
+    display: block;
+    margin-top: 2px;
+}
+.stat-sub {
+    font-size: 7pt;
+    color: #cbd5e1;
+    display: block;
+    margin-top: 1px;
+}
+.section-header {
+    background-color: #e2e8f0;
+    border-right: 5px solid #0284c7;
+    padding: 8px 12px;
+    margin: 20px 0 10px 0;
+    page-break-after: avoid;
+}
+.ltr-body .section-header {
+    border-right: none;
+    border-left: 5px solid #0284c7;
+}
+.section-header h2 {
+    margin: 0;
+    font-size: 12.5pt;
+    color: #0f172a;
+    font-weight: bold;
+}
+h3 {
+    font-size: 10.2pt;
+    color: #0369a1;
+    margin: 14px 0 6px 0;
+    font-weight: bold;
+    page-break-after: avoid;
+}
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    background-color: #ffffff;
+    font-size: 8.5pt;
+}
+table.data-table th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 7px 8px;
+    border: 1px solid #0f172a;
+    text-align: right;
+}
+.ltr-body table.data-table th,
+.ltr-body table.data-table td {
+    text-align: left;
+}
+table.data-table td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    text-align: right;
+}
+table.data-table tr:nth-child(even) td {
+    background-color: #f1f5f9;
+}
+table.data-table tr {
+    page-break-inside: avoid;
+}
+.en-sub {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    display: block;
+    color: #475569;
+    font-size: 8pt;
+    margin-top: 3px;
+    padding-top: 2px;
+    border-top: 1px dotted #cbd5e1;
+}
+.en-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-weight: bold;
+    color: #0f172a;
+}
+.clue-badge {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 7.5pt;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.callout-box {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0ea5e9;
+    padding: 10px 12px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+}
+.math {
+    font-family: 'DejaVu Serif', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: bold;
+    color: #0f172a;
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+.code-block {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin: 6px 0 0 0;
+    white-space: pre-wrap;
+}
+.wd-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 5px;
+    margin-right: 5px;
+    vertical-align: middle;
+    border: 1px solid #475569;
+}
+.example-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 9px 12px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+}
+.example-title {
+    font-weight: bold;
+    color: #0369a1;
+    font-size: 9.2pt;
+    margin-bottom: 4px;
+}
+ul.clean-list {
+    margin: 4px 0 8px 0;
+    padding-right: 18px;
+}
+.ltr-body ul.clean-list {
+    padding-right: 0;
+    padding-left: 18px;
+}
+ul.clean-list li {
+    margin-bottom: 4px;
+}
+</style>
+<style>.hero-banner{margin-top:0!important;padding-top:50px!important}body{padding:0 12px 110px!important;margin-top:0!important}</style>
+</head>
+<body class="ltr-body" dir="ltr">
+
+<div class="hero-banner">
+    <div class="hero-kicker">ASSIUT NATIONAL UNIVERSITY | IT101 — IT FUNDAMENTALS</div>
+    <h1 class="hero-title">Final Exam 50/50 Study Capsule (English Edition)</h1>
+    <p class="hero-subtitle">Complete Source-Grounded Review — Unabridged Lists, Tables, Formulas &amp; Solved Examples — C Language: First 5 Slides Only</p>
+    <table class="stats-table">
+        <tr>
+            <td class="stat-cell">
+                <span class="stat-label">GRADING</span>
+                <span class="stat-val">50% Final</span>
+                <span class="stat-sub">20% Mid + 10% Quizzes + 20% Practical</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">PORTS</span>
+                <span class="stat-val">USB 127 / FW 63</span>
+                <span class="stat-sub">USB (2–4 ports) | FireWire (63 devices)</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">BYTE &amp; CODES</span>
+                <span class="stat-val">8 Bits = 256</span>
+                <span class="stat-sub">ASCII, EBCDIC &amp; Unicode</span>
+            </td>
+            <td class="stat-cell">
+                <span class="stat-label">C LANGUAGE</span>
+                <span class="stat-val">1972 (UNIX)</span>
+                <span class="stat-sub">Dennis Ritchie at Bell Labs</span>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="section-header">
+    <h2>1. Exam Keyword Dictionary (Exact Keywords &amp; Definitions)</h2>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:23%;">Term</th>
+            <th style="width:52%;">Exact Definition</th>
+            <th style="width:25%;">Exam Keyword / Clue</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Computer</strong></td><td>Electronic device operating under control of instructions stored in its own memory; accepts data, processes it into information, produces and stores results.</td><td><span class="clue-badge">electronic device / stored instructions</span></td></tr>
+        <tr><td><strong>Data vs. Information</strong></td><td>Data: raw facts, figures, and symbols. Information: data that is organized, meaningful, and useful.</td><td><span class="clue-badge">raw facts / organized, meaningful</span></td></tr>
+        <tr><td><strong>Hardware &amp; Software</strong></td><td>Hardware: physical components (peripherals, CPU, disk drives, mechanical/electrical devices). Software (Program): series of instructions telling computer what to do.</td><td><span class="clue-badge">physical components / instructions</span></td></tr>
+        <tr><td><strong>Programmer vs. User</strong></td><td>Programmer: solves problems by writing/testing programs (application or system software). User: any person who uses a program.</td><td><span class="clue-badge">writing programs / uses a program</span></td></tr>
+        <tr><td><strong>System Unit (Chassis)</strong></td><td>Case that contains electronic components of the computer used to process data (sometimes called the chassis).</td><td><span class="clue-badge">case / electronic components / chassis</span></td></tr>
+        <tr><td><strong>Chip, DIP &amp; PGA</strong></td><td>Chip: small piece of semi-conducting material with integrated circuits etched. DIP (Dual Inline Packages) holds memory chips; PGA (Pin Grid Array) holds processor chips.</td><td><span class="clue-badge">DIP=memory / PGA=processor</span></td></tr>
+        <tr><td><strong>CPU (Processor)</strong></td><td>"Brain" of computer; interprets and carries out basic instructions; contains registers; consists of Control Unit (CU) and Arithmetic Logic Unit (ALU).</td><td><span class="clue-badge">brain / CU + ALU / registers</span></td></tr>
+        <tr><td><strong>CU vs. ALU</strong></td><td>Control Unit (CU) directs and coordinates operations in computer. Arithmetic Logic Unit (ALU) performs arithmetic, comparison, and logical operations.</td><td><span class="clue-badge">coordinates / arithmetic &amp; logical</span></td></tr>
+        <tr><td><strong>Machine Cycle &amp; Pipelining</strong></td><td>Machine cycle: four operations of the CPU (Fetch, Decode, Execute, Store). Pipelining: CPU begins fetching second instruction before completing machine cycle for first instruction.</td><td><span class="clue-badge">four operations / fetch before complete</span></td></tr>
+        <tr><td><strong>Memory &amp; Address</strong></td><td>Memory: chips on motherboard storing data. Each byte stored in unique location called an address, similar to addresses on a passenger train (284).</td><td><span class="clue-badge">unique location called an address</span></td></tr>
+        <tr><td><strong>Volatile vs. Nonvolatile</strong></td><td>Volatile: lost when computer's power is turned off (most RAM). Nonvolatile: NOT lost when power is turned off (ROM, MRAM).</td><td><span class="clue-badge">lost when power off / NOT lost</span></td></tr>
+        <tr><td><strong>Access Time</strong></td><td>Amount of time it takes processor to read data from memory, measured in nanoseconds (ns).</td><td><span class="clue-badge">time to read / nanoseconds (ns)</span></td></tr>
+        <tr><td><strong>Adapter Card &amp; Expansion Slot</strong></td><td>Adapter (Expansion) Card: enhances system unit or provides connections to peripherals. Expansion Slot: opening/socket on motherboard that holds an adapter card.</td><td><span class="clue-badge">enhances system unit / socket</span></td></tr>
+        <tr><td><strong>Plug and Play vs. Hot Plugging</strong></td><td>Plug and Play: computer automatically configures cards/devices as you install them. Hot Plugging: insert and remove cards while computer is running.</td><td><span class="clue-badge">auto configures / while running</span></td></tr>
+        <tr><td><strong>PC Card vs. Flash Memory Card</strong></td><td>PC card: adds memory, sound, modem to notebook computers. Flash memory card: allows users to transfer data from mobile devices to desktop computers.</td><td><span class="clue-badge">notebook / transfer from mobile</span></td></tr>
+        <tr><td><strong>Port vs. Connector</strong></td><td>Port connects external devices to system unit. Connector joins cable to peripheral.</td><td><span class="clue-badge">external devices / cable to peripheral</span></td></tr>
+        <tr><td><strong>Bus, System Bus &amp; Expansion Bus</strong></td><td>Bus: channel allowing devices to communicate. System bus connects processor and RAM. Expansion bus allows processor to communicate with peripherals.</td><td><span class="clue-badge">channel / CPU &amp; RAM / peripherals</span></td></tr>
+        <tr><td><strong>Bus Width &amp; Word Size</strong></td><td>Bus width: determines number of bits transmitted at one time. Word size: number of bits processor can interpret and execute at a given time.</td><td><span class="clue-badge">bits transmitted / interpret &amp; execute</span></td></tr>
+        <tr><td><strong>Bay (Drive Bay)</strong></td><td>Open area inside system unit used to install additional equipment; drive bays typically hold disk drives (DVD, CD, Floppy, Zip).</td><td><span class="clue-badge">open area / hold disk drives</span></td></tr>
+        <tr><td><strong>Bit &amp; Byte</strong></td><td>Bit: binary digit (0=OFF, 1=ON). Byte: 8 bits grouped as a unit providing combinations to represent 256 characters (numbers, letters, punctuation).</td><td><span class="clue-badge">binary digit / 8 bits / 256 chars</span></td></tr>
+        <tr><td><strong>ASCII, EBCDIC &amp; Unicode</strong></td><td>Three popular coding systems: ASCII, EBCDIC, and Unicode (coding scheme capable of representing all languages of the world).</td><td><span class="clue-badge">coding / all languages (Unicode)</span></td></tr>
+        <tr><td><strong>GUI, Utility &amp; Suite</strong></td><td>GUI: interact using graphics and icons. Utility Programs: maintenance-type tasks. Suite: popular software applications bundled together as a single unit.</td><td><span class="clue-badge">icons / maintenance / bundled</span></td></tr>
+        <tr><td><strong>Source Code &amp; Open Source</strong></td><td>Source code is editable (.exe/.app are machine code). Open Source gives source code (GitHub) with right to modify and no licenses (led to Linux).</td><td><span class="clue-badge">editable / right to modify</span></td></tr>
+        <tr><td><strong>Divide-and-Conquer &amp; Structured</strong></td><td>Divide-and-conquer: break large problem into smaller problems (modules). Structured programming: uses sequence, decision, loop; forbids unconditional branch (Goto).</td><td><span class="clue-badge">modules / forbids unconditional branch</span></td></tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>2. Full Comparison Tables &amp; Core Systems</h2>
+</div>
+
+<h3>A. Categories of Computers (All 7 Categories)</h3>
+<table class="data-table">
+    <thead><tr><th style="width:26%;">Category</th><th style="width:74%;">Specifications &amp; Purpose</th></tr></thead>
+    <tbody>
+        <tr><td><strong>1. Desktop Computer</strong></td><td>Designed so all components fit on or under a desk or table. Two popular series: PC &amp; compatibles (Windows OS) and Apple Macintosh (Mac OS).</td></tr>
+        <tr><td><strong>2. Notebook (Laptop)</strong></td><td>Mobile computer weighing 2.5 to 8 pounds (1.13–3.63 kg); generally more expensive than desktop. System unit holds motherboard, CPU, memory, keyboard, speakers, and display.</td></tr>
+        <tr><td><strong>3. Tablet PC</strong></td><td>Resembles a letter-sized slate; allows writing on screen using a stylus; equipped with FireWire, USB, IrDA, PC Card slot, built-in mic and speaker.</td></tr>
+        <tr><td><strong>4. PDA (Handheld)</strong></td><td>Personal Digital Assistant providing personal organizer functions: Calendar, Appointment book, Address book, Calculator, Notepad.</td></tr>
+        <tr><td><strong>5. Midrange Server</strong></td><td>Powerful, large computer that supports up to a few thousand computers.</td></tr>
+        <tr><td><strong>6. Mainframe Computer</strong></td><td>Very powerful, expensive computer that supports thousands of computers.</td></tr>
+        <tr><td><strong>7. Supercomputer</strong></td><td>The fastest, most powerful, most expensive computer; used for applications requiring complex mathematical calculations.</td></tr>
+    </tbody>
+</table>
+
+<h3>B. Networks, Internet, WWW &amp; 5 Elements of an Information System</h3>
+<div class="callout-box">
+    <ul class="clean-list">
+        <li><strong>Network:</strong> Collection of computers/devices connected via communications devices (modem) and media (cables, phone lines, satellites, cellular radio) to share resources and save time/money. <strong>Server</strong> manages resources; <strong>Client</strong> accesses them.</li>
+        <li><strong>Internet &amp; WWW:</strong> Worldwide collection of networks connecting millions of computers. <strong>6 Uses:</strong> (1) Communications, (2) Information, (3) Shopping, (4) Banking &amp; Investing, (5) Classes, (6) Entertainment. <strong>WWW:</strong> billions of Web pages. <strong>Web site:</strong> collection of related Web pages.</li>
+        <li><strong>5 Elements of an Information System:</strong> People, Procedures, Data, Software, Hardware. <strong>Flow:</strong> (1) People develop procedures &rarr; (2) use software to enter data into hardware &rarr; (3) software processes data &amp; directs hardware to store/output information.</li>
+    </ul>
+</div>
+
+<h3>C. Memory Measurement Units &amp; Information Processing Cycle</h3>
+<table class="data-table">
+    <thead><tr><th>Term</th><th>Abbreviation</th><th>Approximate Size</th><th style="width:45%;">5-Stage Information Processing Cycle (IPC)</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Kilobyte</strong></td><td>KB or K</td><td>~1 thousand bytes</td><td rowspan="4" style="vertical-align:middle; background-color:#f8fafc;"><strong>1. Input</strong> &rarr; <strong>2. Process</strong> &rarr; <strong>3. Output</strong> &rarr; <strong>4. Storage</strong> &rarr; <strong>5. Communication</strong><br><span style="font-size:7.8pt; color:#64748b;">(Feeds back to Input for continuous cycle)</span></td></tr>
+        <tr><td><strong>Megabyte</strong></td><td>MB</td><td>~1 million bytes</td></tr>
+        <tr><td><strong>Gigabyte</strong></td><td>GB</td><td>~1 billion bytes</td></tr>
+        <tr><td><strong>Terabyte</strong></td><td>TB</td><td>~1 trillion bytes</td></tr>
+    </tbody>
+</table>
+
+<h3>D. RAM (DRAM vs. SRAM vs. MRAM), ROM &amp; Cache Levels</h3>
+<table class="data-table">
+    <thead><tr><th style="width:16%;">Feature</th><th style="width:28%;">Dynamic RAM (DRAM)</th><th style="width:28%;">Static RAM (SRAM)</th><th style="width:28%;">Magnetoresistive RAM (MRAM)</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Mechanism</strong></td><td>Separate capacitor within an IC.</td><td>Bistable latching circuitry.</td><td>Magnetic states to store data.</td></tr>
+        <tr><td><strong>Volatility</strong></td><td>Volatile (lost when power off).</td><td>Volatile (lost when power off).</td><td>Non-Volatile (retains data).</td></tr>
+        <tr><td><strong>Refresh / Power</strong></td><td>Needs refresh thousands of times/sec.</td><td>No refresh required while powered.</td><td>Low power; stable and durable.</td></tr>
+        <tr><td><strong>Speed / Density</strong></td><td>Higher density than SRAM.</td><td>Faster access; lower density.</td><td>Faster than Flash; high density.</td></tr>
+        <tr><td><strong>Cost / Use</strong></td><td>Cheaper per bit; main memory.</td><td>More expensive; CPU cache (L1–L3).</td><td>More expensive; embedded &amp; mobile.</td></tr>
+    </tbody>
+</table>
+
+<h3>3 ROM Types (Nonvolatile)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">ROM Type</th>
+            <th style="width:76%;">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Firmware</strong></td><td>Permanently written data and instructions.</td></tr>
+        <tr><td><strong>PROM</strong></td><td>Blank ROM chip written permanently by a programmer.</td></tr>
+        <tr><td><strong>EEPROM</strong></td><td>Type of PROM containing microcode that can be erased electrically.</td></tr>
+    </tbody>
+</table>
+
+<h3>Cache Levels</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">Cache Level</th>
+            <th style="width:76%;">Location &amp; Characteristics</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>L1 Cache</strong></td><td>Built directly into the processor.</td></tr>
+        <tr><td><strong>L2 Cache</strong></td><td>Slower than L1, larger capacity (<em>L2 Advanced Transfer Cache</em> is faster, built directly on the processor chip).</td></tr>
+        <tr><td><strong>L3 Cache</strong></td><td>Separate from the processor chip on the motherboard (only present with L2 advanced transfer cache).</td></tr>
+    </tbody>
+</table>
+
+<h3>E. All 7 Western Digital (WD) Hard Drive Colors</h3>
+<table class="data-table">
+    <thead><tr><th style="width:18%;">Color</th><th style="width:32%;">Purpose</th><th style="width:50%;">Features</th></tr></thead>
+    <tbody>
+        <tr><td><span class="wd-dot" style="background:#2563eb;"></span><strong>Blue</strong></td><td>General-purpose</td><td>Balanced performance and reliability</td></tr>
+        <tr><td><span class="wd-dot" style="background:#16a34a;"></span><strong>Green</strong></td><td>Eco-friendly</td><td>Low power consumption, quiet operation</td></tr>
+        <tr><td><span class="wd-dot" style="background:#0f172a;"></span><strong>Black</strong></td><td>High-performance</td><td>Designed for demanding applications</td></tr>
+        <tr><td><span class="wd-dot" style="background:#dc2626;"></span><strong>Red</strong></td><td>NAS</td><td>Optimized for RAID and continuous operation</td></tr>
+        <tr><td><span class="wd-dot" style="background:#ca8a04;"></span><strong>Gold</strong></td><td>Enterprise</td><td>High reliability for critical applications</td></tr>
+        <tr><td><span class="wd-dot" style="background:#7e22ce;"></span><strong>Purple</strong></td><td>Surveillance</td><td>Optimized for security cameras</td></tr>
+        <tr><td><span class="wd-dot" style="background:#334155;"></span><strong>Black2</strong></td><td>Dual drive solution</td><td>Combines SSD and HDD</td></tr>
+    </tbody>
+</table>
+
+<h3>F. Ports, 14 Adapter Cards &amp; OS Termination States</h3>
+<table class="data-table">
+    <thead><tr><th style="width:22%;">Port Type</th><th style="width:45%;">Mechanism &amp; Description</th><th style="width:33%;">Connected Devices</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Serial Port</strong></td><td>Transmits one bit of data at a time.</td><td>Slow-speed: mouse, keyboard, modem.</td></tr>
+        <tr><td><strong>Parallel Port</strong></td><td>Transfers more than one bit at a time.</td><td>Printers.</td></tr>
+        <tr><td><strong>USB Port</strong></td><td>Connects up to <strong>127</strong> peripherals via daisy chain.</td><td>PCs typically have <strong>2 to 4</strong> USB ports.</td></tr>
+        <tr><td><strong>FireWire Port</strong></td><td>High-speed port; connects up to <strong>63</strong> peripherals.</td><td>Digital video cameras &amp; specialized devices.</td></tr>
+        <tr><td><strong>Special-Purpose</strong></td><td>Specialized peripherals or wireless transmission.</td><td>FireWire, MIDI, SCSI, IrDA, Bluetooth.</td></tr>
+    </tbody>
+</table>
+
+<h3>14 Types of Adapter Cards</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:8%;">#</th>
+            <th style="width:28%;">Adapter Card</th>
+            <th style="width:64%;">Function / Connected Device</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><strong>Accelerator</strong></td><td>Increases processor speed</td></tr>
+        <tr><td>2</td><td><strong>Disk controller</strong></td><td>Connects disk drives</td></tr>
+        <tr><td>3</td><td><strong>Game</strong></td><td>Connects a joystick</td></tr>
+        <tr><td>4</td><td><strong>I/O</strong></td><td>Connects input/output devices (printer/mouse; phased out)</td></tr>
+        <tr><td>5</td><td><strong>Interface</strong></td><td>Connects other peripherals (mouse, CD, DVD, scanner)</td></tr>
+        <tr><td>6</td><td><strong>MIDI</strong></td><td>Connects musical instruments</td></tr>
+        <tr><td>7</td><td><strong>Modem</strong></td><td>Connects computers via telephone or cable TV lines</td></tr>
+        <tr><td>8</td><td><strong>Network</strong></td><td>Connects other computers and peripherals</td></tr>
+        <tr><td>9</td><td><strong>PC-to-TV converter</strong></td><td>Connects a television</td></tr>
+        <tr><td>10</td><td><strong>Sound</strong></td><td>Connects speakers or a microphone</td></tr>
+        <tr><td>11</td><td><strong>TV tuner</strong></td><td>Allows viewing TV channels on the monitor</td></tr>
+        <tr><td>12</td><td><strong>USB</strong></td><td>Connects USB 2.0 devices</td></tr>
+        <tr><td>13</td><td><strong>Video</strong></td><td>Connects a monitor</td></tr>
+        <tr><td>14</td><td><strong>Video capture</strong></td><td>Connects a video camera (camcorder)</td></tr>
+    </tbody>
+</table>
+
+<h3>OS Program Termination States</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">Termination State</th>
+            <th style="width:72%;">Operating System Behavior</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Normal Exit</strong></td><td>User quits normally; OS reclaims shared resources and RAM.</td></tr>
+        <tr><td><strong>Abnormal Exit</strong></td><td>Program "not responding"; OS stops it involuntarily and reclaims RAM (via Windows Task Manager / Mac Activity Monitor).</td></tr>
+        <tr><td><strong>Out of Memory</strong></td><td>Program requests more RAM than available; OS refuses the request and the program gives an error message.</td></tr>
+        <tr><td><strong>Memory Access Error</strong></td><td>Illegal access to another program's memory (bug or malware); OS blocks access and may kill the offending program.</td></tr>
+        <tr><td><strong>Reboot</strong></td><td>Wipes all data from RAM and restarts OS fresh to fix corrupted OS-managed bytes.</td></tr>
+    </tbody>
+</table>
+
+<h3>G. Software, Translation, Errors, Tools, Constructs &amp; C vs. C++</h3>
+<table class="data-table">
+    <thead><tr><th style="width:24%;">Topic</th><th style="width:38%;">First</th><th style="width:38%;">Second</th></tr></thead>
+    <tbody>
+        <tr><td><strong>System vs. Application</strong></td><td>Controls operations &amp; hardware (OS + Utility Programs).</td><td>Performs specific tasks for users (Word, Excel, DB, Presentation).</td></tr>
+        <tr><td><strong>Compiled vs. Interpreted</strong></td><td>Translates source code to object code once; runs fast (book translation).</td><td>Generates machine code on the fly; slower, no compile step.</td></tr>
+        <tr><td><strong>Syntax vs. Logic Error</strong></td><td>Violates language rules (e.g., missing semicolon <code>;</code>).</td><td>Runtime error causing wrong output or crash (e.g., dividing by zero).</td></tr>
+    </tbody>
+</table>
+
+<h3>3 Programming Tools &amp; 9 Flowchart Symbols</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">Tool</th>
+            <th style="width:76%;">Description, Alternative Names &amp; Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>1. Hierarchy Chart</strong></td><td>Shows how different parts of a program relate to each other.<br><strong>4 alternative names:</strong> <em>Structure charts, HIPO charts, Top-down charts, VTOC charts</em>.</td></tr>
+        <tr><td><strong>2. Flowchart</strong></td><td>Graphically depicts logical steps and relationships. Time-consuming to write and hard to update, but valuable for teaching and visualizing logic.<br><strong>9 Symbols:</strong> Flowline, Terminal (Start/End), Input/Output, Processing, Decision (Yes/No), Connector, Offpage Connector, Predefined Process, Annotation.</td></tr>
+        <tr><td><strong>3. Pseudocode</strong></td><td>Uses English-like phrases with programming terms to outline the task; preferred by professionals alongside hierarchy charts for easy updating.</td></tr>
+    </tbody>
+</table>
+
+<h3>4 Control Constructs</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:28%;">Construct</th>
+            <th style="width:72%;">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>1. Sequence</strong></td><td>Executes instructions line by line without skipping.</td></tr>
+        <tr><td><strong>2. Decision</strong></td><td>Executes one group of instructions if condition is "Yes", another if "No".</td></tr>
+        <tr><td><strong>3. Looping</strong></td><td>Executes a series of instructions repeatedly.</td></tr>
+        <tr><td><strong>4. Unconditional Branch</strong></td><td>Jumping (<em>Goto</em>) — <strong>forbidden in structured programming</strong>.</td></tr>
+    </tbody>
+</table>
+
+<h3>C vs. C++ (First 5 Slides Only)</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:22%;">Feature</th>
+            <th style="width:39%;">C Language</th>
+            <th style="width:39%;">C++ Language</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Origin &amp; Type</strong></td><td>Structured, relatively low-level, portable, concise; created in <strong>1972</strong> by <strong>Dennis Ritchie</strong> at <strong>Bell Labs</strong> for <strong>UNIX</strong>.</td><td>Developed as an extension of C with almost identical syntax.</td></tr>
+        <tr><td><strong>Standard &amp; Speed</strong></td><td>Fast (compiled); <strong>ANSI</strong> provides a uniform standard for portability.</td><td>Inherits C's speed and core syntax.</td></tr>
+        <tr><td><strong>Main Difference</strong></td><td>Does <strong>NOT</strong> support classes and objects (OOP).</td><td><strong>Supports classes and objects (OOP).</strong></td></tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>3. Numbers, Acronyms &amp; Exam Traps</h2>
+</div>
+
+<h3>A. Critical Numbers &amp; Capacities</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:32%;">Item / Topic</th>
+            <th style="width:68%;">Value / Capacity</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>1 Byte</strong></td><td>8 bits (256 combinations)</td></tr>
+        <tr><td><strong>USB</strong></td><td>Up to 127 devices (2–4 ports on PC)</td></tr>
+        <tr><td><strong>FireWire</strong></td><td>Up to 63 devices</td></tr>
+        <tr><td><strong>Zip® disk</strong></td><td>170 floppy disks</td></tr>
+        <tr><td><strong>CD-ROM / RW</strong></td><td>673–768 MB</td></tr>
+        <tr><td><strong>DVD-ROM / +RW</strong></td><td>4.7–17.1 GB</td></tr>
+        <tr><td><strong>HDD vs. RAM</strong></td><td>HDD: 256 GB–1 TB vs. RAM: 4–16 GB</td></tr>
+        <tr><td><strong>Eye blink</strong></td><td>1/10 sec (up to 10 million operations)</td></tr>
+        <tr><td><strong>ASCII</strong></td><td><code>D = 01000100</code>, <code>0 = 00110000</code></td></tr>
+        <tr><td><strong>EBCDIC</strong></td><td><code>0 = 11110000</code></td></tr>
+    </tbody>
+</table>
+
+<h3>B. Access Time Units</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">Unit</th>
+            <th style="width:16%;">Abbreviation</th>
+            <th style="width:22%;">Value</th>
+            <th style="width:38%;">Note</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Millisecond</strong></td><td>ms</td><td><span class="math">10<sup>−3</sup> s</span></td><td>One-thousandth of a second</td></tr>
+        <tr><td><strong>Microsecond</strong></td><td>µs</td><td><span class="math">10<sup>−6</sup> s</span></td><td>One-millionth of a second</td></tr>
+        <tr><td><strong>Nanosecond</strong></td><td>ns</td><td><span class="math">10<sup>−9</sup> s</span></td><td>Memory access time</td></tr>
+        <tr><td><strong>Picosecond</strong></td><td>ps</td><td><span class="math">10<sup>−12</sup> s</span></td><td>One-trillionth of a second</td></tr>
+    </tbody>
+</table>
+
+<h3>C. Complete Acronyms</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:24%;">Acronym</th>
+            <th style="width:76%;">Full Form</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>CPU</strong></td><td>Central Processing Unit</td></tr>
+        <tr><td><strong>CU</strong></td><td>Control Unit</td></tr>
+        <tr><td><strong>ALU</strong></td><td>Arithmetic Logic Unit</td></tr>
+        <tr><td><strong>DIP</strong></td><td>Dual Inline Packages</td></tr>
+        <tr><td><strong>PGA</strong></td><td>Pin Grid Array</td></tr>
+        <tr><td><strong>NAS</strong></td><td>Network Attached Storage</td></tr>
+        <tr><td><strong>USB</strong></td><td>Universal Serial Bus</td></tr>
+        <tr><td><strong>MIDI</strong></td><td>Musical Instrument Digital Interface</td></tr>
+        <tr><td><strong>SCSI</strong></td><td>Small Computer System Interface</td></tr>
+        <tr><td><strong>IrDA</strong></td><td>Infrared Data Association</td></tr>
+        <tr><td><strong>OS</strong></td><td>Operating System</td></tr>
+        <tr><td><strong>GUI</strong></td><td>Graphical User Interface</td></tr>
+        <tr><td><strong>ASCII</strong></td><td>American Standard Code for Information Interchange</td></tr>
+        <tr><td><strong>EBCDIC</strong></td><td>Extended Binary Coded Decimal Interchange Code</td></tr>
+        <tr><td><strong>HIPO</strong></td><td>Hierarchy plus Input-Process-Output</td></tr>
+        <tr><td><strong>VTOC</strong></td><td>Visual Table of Contents</td></tr>
+        <tr><td><strong>ANSI</strong></td><td>American National Standards Institute</td></tr>
+        <tr><td><strong>WWW</strong></td><td>World Wide Web</td></tr>
+        <tr><td><strong>PDA</strong></td><td>Personal Digital Assistant</td></tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>4. Logic Gates &amp; Problem-Solving Guide</h2>
+</div>
+
+<div class="callout-box" style="text-align:center;">
+    <strong>Boolean Laws:</strong>
+    Associative: <span class="math">A + (B + C) = (A + B) + C</span> &nbsp;|&nbsp;
+    Distributive: <span class="math">A(B + C) = AB + AC</span> &nbsp;|&nbsp;
+    Commutative: <span class="math">A + B = B + A</span><br>
+    <strong>DeMorgan's Theorems:</strong>
+    <span class="math">(A + B)' = A' · B'</span> &nbsp;&nbsp;and&nbsp;&nbsp;
+    <span class="math">(AB)' = A' + B'</span>
+</div>
+
+<table class="data-table">
+    <thead><tr><th style="width:18%;">Gate</th><th style="width:28%;">Function</th><th style="width:16%;">Inputs</th><th style="width:14%;">Output (X)</th><th style="width:24%;">Rule</th></tr></thead>
+    <tbody>
+        <tr><td><strong>AND</strong></td><td><span class="math">X = A · B = AB</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 0, 0, 1</code></td><td>1 only if both are 1</td></tr>
+        <tr><td><strong>OR</strong></td><td><span class="math">X = A + B</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 1, 1, 1</code></td><td>1 if at least one is 1</td></tr>
+        <tr><td><strong>NOT (Inverter)</strong></td><td><span class="math">X = A'</span></td><td><code>0, 1</code></td><td><code>1, 0</code></td><td>Flips input</td></tr>
+        <tr><td><strong>Buffer</strong></td><td><span class="math">X = A</span></td><td><code>0, 1</code></td><td><code>0, 1</code></td><td>Same as input</td></tr>
+        <tr><td><strong>NAND</strong></td><td><span class="math">X = (AB)'</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 1, 1, 0</code></td><td>Inverse of AND</td></tr>
+        <tr><td><strong>NOR</strong></td><td><span class="math">X = (A + B)'</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 0, 0, 0</code></td><td>Inverse of OR</td></tr>
+        <tr><td><strong>XOR</strong></td><td><span class="math">X = A ⊕ B = A'B + AB'</span></td><td><code>00, 01, 10, 11</code></td><td><code>0, 1, 1, 0</code></td><td>1 when inputs differ</td></tr>
+        <tr><td><strong>XNOR</strong></td><td><span class="math">X = (A ⊕ B)' = A'B' + AB</span></td><td><code>00, 01, 10, 11</code></td><td><code>1, 0, 0, 1</code></td><td>1 when inputs match</td></tr>
+    </tbody>
+</table>
+
+<h3>Quick Solution Steps (Lectures 4–5–6)</h3>
+<div class="example-card"><div class="example-title">1. Postage Stamps (1 stamp per 5 sheets or fraction)</div><div class="code-block">Read Sheets
+Set Stamps = Sheets / 5
+Round Stamps up to next whole number
+Display Stamps</div></div>
+<div class="example-card"><div class="example-title">2. Numbered NYC Streets Direction</div><div class="code-block">Get street
+If street is even Then Display Eastbound
+Else Display Westbound
+End If</div></div>
+<div class="example-card"><div class="example-title">3. Class Average Grade</div><div class="code-block">Initialize Counter and Sum to 0
+Do While there are more data
+    Get next Grade | Add Grade to Sum | Increment Counter
+Loop
+Average = Sum / Counter
+Display Average</div></div>
+<div class="example-card"><div class="example-title">4. Quadratic Equation Roots (<span class="math">ax² + bx + c = 0</span>)</div><div class="code-block">Step 1: Input a, b, c
+Step 2: If a = 0, solve the linear equation bx + c = 0 (or report no/infinite solutions)
+Step 3: Otherwise, d = b*b - 4*a*c
+Step 4: If d < 0, print "No real roots"
+Step 5: Otherwise, calculate x1 = (-b + sqrt(d))/(2*a) and x2 = (-b - sqrt(d))/(2*a)
+Step 6: Print x1, x2</div></div>
+<div class="example-card"><div class="example-title">5. Largest of Three Numbers (a, b, c)</div><div class="code-block">Declare a, b, c; Read a, b, c
+IF (a &gt; b) THEN
+    IF (a &gt; c) THEN Print a ELSE Print c ENDIF
+ELSE
+    IF (b &gt; c) THEN Print b ELSE Print c ENDIF
+ENDIF</div></div>
+<div class="example-card"><div class="example-title">6. Multiples of 5 Between 1 and 100 (Inclusive)</div><div class="code-block">N = 1
+WHILE N &lt;= 100
+    IF N % 5 == 0 THEN Print N ENDIF
+    N = N + 1
+ENDWHILE</div></div>
+
+<div class="callout-box" style="text-align:center;">
+    <strong>Relational Operators:</strong>
+    <span class="math">&gt;</span> (Greater than) &nbsp;|&nbsp;
+    <span class="math">&lt;</span> (Less than) &nbsp;|&nbsp;
+    <span class="math">=</span> (Equal to) &nbsp;|&nbsp;
+    <span class="math">&gt;=</span> (Greater or equal) &nbsp;|&nbsp;
+    <span class="math">&lt;=</span> (Less or equal) &nbsp;|&nbsp;
+    <span class="math">!=</span> (Not equal to)
+</div>
+
+</body>
+</html>
