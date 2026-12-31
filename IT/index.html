@@ -362,6 +362,10 @@
     <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
     <span>المذاكرة</span>
   </button>
+  <button type="button" class="nav-item" data-bnav="exam" onclick="document.querySelector('.nav-tabs [data-tab=exam]').click()">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
+    <span>الامتحان</span>
+  </button>
   <button type="button" class="nav-item" data-bnav="summaries" onclick="switchTab('summaries');window.scrollTo({top:0,behavior:'smooth'});">
     <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg></span>
     <span>الملخصات الدراسية</span>
@@ -372,6 +376,21 @@
   </button>
 </nav>
 <script src="js/navigation.js"></script>
+<script>
+// تمييز زر الامتحان في الشريط السفلي
+['switchTab','onQuizConfigChange','runExamSession'].forEach(function(n){
+  var f=window[n];
+  window[n]=function(){
+    var r=f.apply(this,arguments);
+    if(document.getElementById('tab-quiz').classList.contains('active')){
+      var exam=document.getElementById('quiz-mode').value==='exam';
+      document.querySelector('[data-bnav="exam"]').classList.toggle('active',exam);
+      document.querySelector('[data-bnav="quiz"]').classList.toggle('active',!exam);
+    }
+    return r;
+  };
+});
+</script>
 
 
 
