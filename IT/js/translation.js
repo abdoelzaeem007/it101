@@ -1,6 +1,7 @@
 
 (function(){
   const EN={
+  'إنشاء وتطوير':'Created and developed by',
   'الملخصات الدراسية':'Study Summaries',
   'IT101 — أساسيات تكنولوجيا المعلومات':'IT101 — IT Fundamentals',
   'جامعة أسيوط الأهلية • بنك الأسئلة الشامل (241 سؤال)، مختبر البوابات، البطاقات التعليمية والملخصات':'Assiut National University • Question bank (241 questions), logic gates lab, flashcards and summaries',
@@ -65,7 +66,7 @@
     const root=document.documentElement;
     root.lang=en()?'en':'ar';root.dir=en()?'ltr':'rtl';
     walk(document.body);
-    document.title=en()?'IT101 — Interactive Revision Platform':'IT101 — أساسيات تكنولوجيا المعلومات | منصة المراجعة التفاعلية';
+    document.title=en()?'IT101 — Interactive Revision Platform | Developed by Eng Abdo':'IT101 — أساسيات تكنولوجيا المعلومات | منصة المراجعة التفاعلية | إنشاء وتطوير Eng Abdo';
     const btn=document.getElementById('btn-lang');
     if(btn)btn.textContent=en()?'Language: English':'اللغة: العربية';
   }
