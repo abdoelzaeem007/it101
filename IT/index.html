@@ -411,14 +411,14 @@
   var btns=document.querySelectorAll('.share-btn');
   function en(){return document.documentElement.lang==='en'}
   function label(){btns.forEach(function(b){b.textContent=en()?'📤 Share':'📤 شارك المنصة'})}
+  var msg="يا جماعة، عملت منصة لمراجعة IT101 قبل الفاينل 👨‍💻\n\n✅ 241 سؤال (اختياري وصح وغلط) بشرح عربي أو إنجليزي\n⏱️ امتحان تجريبي بوقت، وتقدر تعلّم على السؤال وترجعله\n❌ بنك أخطاء بيجمع اللي غلطت فيه لحد ما تتقنه\n🃏 96 بطاقة تعليمية\n⚡ مختبر تفاعلي للبوابات المنطقية\n📚 ملخصات تقدر تنزلها\n📊 متابعة لتقدمك وعد تنازلي للامتحان\n📱 شغالة على الموبايل، وبعد أول فتحة تشتغل من غير نت\n\nجربوها وقولولي رأيكم، ولو لقيتوا إجابة غلط ابعتولي:\nhttps://abdoelzaeem007.github.io/it101/IT/\nENG Abdelrahman Mohammed";
   function share(e){
     var b=e.currentTarget;
-    var text=en()?'IT101 revision platform':'منصة مراجعة IT101';
-    if(navigator.share){navigator.share({title:text,text:text,url:url}).catch(function(){});return}
-    var wa=function(){window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank')};
+    if(navigator.share){navigator.share({text:msg}).catch(function(){});return}
+    var wa=function(){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')};
     if(!navigator.clipboard){wa();return}
-    navigator.clipboard.writeText(url).then(function(){
-      b.textContent=en()?'Link copied ✓':'تم نسخ الرابط ✓';setTimeout(label,2000);
+    navigator.clipboard.writeText(msg).then(function(){
+      b.textContent=en()?'Message copied ✓':'تم نسخ الرسالة ✓';setTimeout(label,2000);
     },wa);
   }
   btns.forEach(function(b){b.addEventListener('click',share)});
