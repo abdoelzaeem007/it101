@@ -322,6 +322,14 @@
   <footer class="site-credit" style="margin-top:24px; padding:16px 0; border-top:var(--hairline); text-align:center; font-size:0.95rem; color:var(--on-surface-variant);">
     إنشاء وتطوير <strong><bdi>Eng Abdo</bdi></strong>
     <div id="visit-count" hidden style="margin-top:8px;"></div>
+    <div style="margin-top:12px;"><a class="btn" id="rate-btn" href="https://sarhny.com/ar/EngAbdo" target="_blank" rel="noopener" style="text-decoration:none;">💌 قيّم المنصة وقول اقتراحاتك</a></div>
+    <script>
+    (function(){
+      var b=document.getElementById('rate-btn');
+      function t(){b.textContent=document.documentElement.lang==='en'?'💌 Rate the platform & send suggestions':'💌 قيّم المنصة وقول اقتراحاتك'}
+      t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    })();
+    </script>
     <div style="margin-top:12px;"><button type="button" class="btn share-btn">📤 شارك المنصة</button></div>
   </footer>
 </div>
