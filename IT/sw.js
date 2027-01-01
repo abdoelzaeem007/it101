@@ -4,7 +4,7 @@ self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // النت الأول علشان التحديثات توصل، ولو مفيش نت نرجع للنسخة المحفوظة
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
+  if(e.request.method!=='GET'||e.request.url.includes('goatcounter.com/counter/'))return;
   e.respondWith(fetch(e.request).then(r=>{
     if(r.ok||r.type==='opaque'){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,copy)))}
     return r;

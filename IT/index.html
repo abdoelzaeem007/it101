@@ -433,6 +433,7 @@
 // عرض عدد الزيارات
 (function(){
   var box=document.getElementById('visit-count'),n=null;
+  try{n=localStorage.getItem('visits')}catch(e){}
   function show(){
     if(n===null)return;
     box.textContent=(document.documentElement.lang==='en'?'👁️ Visits: ':'👁️ عدد الزيارات: ')+n;
@@ -440,8 +441,9 @@
   }
   fetch('https://abdoelzaem.goatcounter.com/counter/TOTAL.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){n=d.count;show()})
+    .then(function(d){n=d.count;try{localStorage.setItem('visits',n)}catch(e){}show()})
     .catch(function(){});
+  show();
   new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
