@@ -430,20 +430,18 @@
 <script data-goatcounter="https://abdoelzaem.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
-// عرض عدد الزيارات
+// عداد فوري: يزيد مع كل فتحة للصفحة
 (function(){
   var box=document.getElementById('visit-count'),n=null;
-  try{n=localStorage.getItem('visits')}catch(e){}
   function show(){
     if(n===null)return;
     box.textContent=(document.documentElement.lang==='en'?'👁️ Visits: ':'👁️ عدد الزيارات: ')+n;
     box.hidden=false;
   }
-  fetch('https://abdoelzaem.goatcounter.com/counter/TOTAL.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch('https://abacus.jasoncameron.dev/hit/abdoelzaeem007-it101/visits',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){n=d.count;try{localStorage.setItem('visits',n)}catch(e){}show()})
+    .then(function(d){n=d.value;show()})
     .catch(function(){});
-  show();
   new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
