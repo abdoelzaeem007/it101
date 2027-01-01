@@ -32,9 +32,29 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 </head>
 <body>
-<div id="hello" role="status" hidden><p>يلا يا وحش، الفاينل مش هيذاكر نفسه 💪</p><i></i></div>
+<div id="hello" role="status" hidden><div class="term"><header dir="ltr"><b></b><b></b><b></b><span>it101.sh</span></header><p></p></div></div>
 <script>(function(){var t=document.getElementById('hello');try{if(sessionStorage.getItem('it101-splash'))return;sessionStorage.setItem('it101-splash','1')}catch(e){}
-t.hidden=false;t.lastElementChild.addEventListener('animationend',function(){t.remove()})})();</script>
+var m=['يلا يا وحش، الفاينل مش هيذاكر نفسه 💪','ادخل يا هندسة، الـ A+ مستنياك 😎','ذاكر دلوقتي، وافرح يوم النتيجة 🎉','نص ساعة بس، ومش هتندم ⏱️','كل سؤال بتحله بيقربك من التقفيل 🎯','غلطك هنا ببلاش، في الفاينل بدرجات 😉','البوابة AND بتقولك: مذاكرة و تركيز = نجاح ⚡','سيب الريلز شوية، الـ Binary مستنيك 😂','امتحن نفسك دلوقتي قبل ما الدكتور يمتحنك 📝','الـ RAM بتنسى لما تفصل، إنت راجع عشان ما تنساش 🧠','سؤال كمان... وبعده سؤال كمان 🔁','الـ CPU شغال Fetch و Decode، وإنت؟ 🖥️','بنك الأخطاء مستنيك تصفّره 🧹','اللي بيذاكر النهارده بينام مرتاح ليلة الامتحان 😴','فاضل شوية على الفاينل، استغلهم ⏳','ركّز ربع ساعة من غير موبايل... أيوه من غير نوتيفيكيشن 📵','إنت أقرب للتقفيل مما تتخيل 🚀','قوم هات كوباية شاي وتعالى نكمل ☕'];
+var n=-1;try{n=parseInt(localStorage.getItem('it101-msg'),10)}catch(e){}
+n=(n>=0?n+1:0)%m.length;try{localStorage.setItem('it101-msg',n)}catch(e){}
+var p=t.querySelector('p'),c=Array.from(m[n]),i=0;
+var out=document.createElement('span');p.append('> ',out);
+p.setAttribute('aria-label',m[n]);
+var close=function(){t.classList.add('out');setTimeout(function(){t.remove()},300)};
+t.onclick=close;t.hidden=false;
+var A=window.AudioContext||window.webkitAudioContext,ac=A?new A():null,type,timer;
+function tick(){if(!ac||ac.state!=='running')return;
+  var len=Math.floor(ac.sampleRate*.03),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+  for(var k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,6);
+  var src=ac.createBufferSource(),g=ac.createGain();g.gain.value=.25+Math.random()*.15;src.buffer=buf;src.connect(g);g.connect(ac.destination);src.start()}
+function start(){clearInterval(type);clearTimeout(timer);out.textContent='';i=0;
+  type=setInterval(function(){tick();out.textContent+=c[i++];if(i>=c.length)clearInterval(type)},3000/c.length);
+  timer=setTimeout(close,7000)}
+var sound=document.createElement('button');sound.type='button';sound.className='snd';sound.textContent='🔊 شغّل الصوت';
+sound.onclick=function(e){e.stopPropagation();ac.resume().then(function(){sound.remove();start()})};
+start();
+if(ac)setTimeout(function(){if(ac.state!=='running')t.querySelector('.term').append(sound)},200);
+})();</script>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand-block">
