@@ -1,8 +1,6 @@
-// تثبيت التطبيق + الإبلاغ عن خطأ + كمّل من مكان ما وقفت
+// الإبلاغ عن خطأ + كمّل من مكان ما وقفت
 (function(){
   const $=id=>document.getElementById(id),KEY='it101-last';
-  let prompt=null;
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e});
 
   addEventListener('load',()=>{
     let last={};
@@ -11,22 +9,6 @@
     const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(last))}catch(e){}};
     const button=(text,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn '+(cls||'');b.textContent=text;return b};
     const dash=$('tab-dashboard');
-
-    // 1) ثبّت التطبيق
-    const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-    if(!standalone){
-      const box=document.createElement('div');box.className='extra-box';
-      const b=button('📲 ثبّت التطبيق','btn-primary'),hint=document.createElement('p');hint.hidden=true;
-      b.onclick=()=>{
-        if(prompt){prompt.prompt();prompt=null;return}
-        hint.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
-          ?'على الآيفون: دوس زرار المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».'
-          :'من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-        hint.hidden=false;
-      };
-      addEventListener('appinstalled',()=>box.remove());
-      box.append(b,hint);dash.prepend(box);
-    }
 
     // 2) كمّل من مكان ما وقفت
     if(saved.qid||saved.tab==='summaries'){
@@ -40,7 +22,14 @@
         practiceIdx=Math.max(0,practiceList.findIndex(q=>q.id===saved.qid));
         renderPracticeOrExam();
       };
-      box.append(b);dash.prepend(box);
+      box.append(b);
+      // تحت العد التنازلي (العنصر بيتضاف بعد تحميل الصفحة)
+      setTimeout(()=>{
+        const title=[...dash.querySelectorAll('*')].find(el=>!el.children.length&&el.textContent.includes('العد التنازلي'));
+        let card=title;
+        while(card&&card.parentElement!==dash)card=card.parentElement;
+        card?card.after(box):dash.prepend(box);
+      },0);
     }
 
     // 3) بلّغ عن خطأ + حفظ المكان
