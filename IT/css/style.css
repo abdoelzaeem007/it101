@@ -1019,3 +1019,7 @@ body.sum-page #settings-menu { position:fixed; top:calc(54px + env(safe-area-ins
 
 .floating-bottom-nav { transition:translate .25s; }
 body.sum-page.nav-hide .floating-bottom-nav { translate:0 150%; }
+.extra-box { display:grid; gap:8px; margin-bottom:12px; }
+.extra-box .btn { min-height:44px; justify-content:center; }
+.extra-box p { margin:0; text-align:center; }
+.report-btn { margin-top:12px; }
