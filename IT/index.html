@@ -328,6 +328,74 @@
 
 <api-shim></api-shim>
 <script src="js/app-core.js"></script>
+<style>svg[aria-label="Flowchart diagram"]{background:#fff!important}</style>
+<script>
+// إصلاح رسومات الفلوتشارت وإضافة الناقص (218، 221 ، 222-226)
+(function(){
+  var old=window.flowchartVisualForQuestion;
+  function tx(x,y,t,c,s){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||13)+'" font-weight="700" fill="'+(c||'#172033')+'">'+t.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</text>'}
+  var ST=' stroke="#334155" stroke-width="2"';
+  function term(y,t,x){x=x||180;return '<rect x="'+(x-55)+'" y="'+y+'" width="110" height="34" rx="17" fill="#e0f2fe"'+ST+'/>'+tx(x,y+22,t)}
+  function proc(y,t,x,w){x=x||180;w=w||170;return '<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="36" rx="6" fill="#f8fafc"'+ST+'/>'+tx(x,y+23,t)}
+  function io(y,t){return '<polygon points="106,'+y+' 270,'+y+' 254,'+(y+36)+' 90,'+(y+36)+'" fill="#fef3c7"'+ST+'/>'+tx(180,y+23,t)}
+  function dia(y,t){return '<polygon points="180,'+y+' 270,'+(y+32)+' 180,'+(y+64)+' 90,'+(y+32)+'" fill="#fff"'+ST+'/>'+tx(180,y+37,t)}
+  function path(d,arrow){return '<path d="'+d+'" fill="none"'+ST+(arrow===false?'':' marker-end="url(#fx)"')+'/>'}
+  function down(a,b,x){return path('M'+(x||180)+' '+a+' V'+b)}
+  function yes(x,y){return tx(x,y,'Yes','#15803d',12)}
+  function no(x,y){return tx(x,y,'No','#b91c1c',12)}
+  function wrap(h,body){return '<svg viewBox="0 0 360 '+h+'" role="img" aria-label="Flowchart diagram" style="width:100%;max-width:420px;height:auto;display:block;margin:14px auto;border-radius:14px;direction:ltr"><defs><marker id="fx" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#334155"/></marker></defs>'+body+'</svg>'}
+  function top(input,init){return term(8,'Start')+down(42,60)+io(60,input)+down(96,114)+proc(114,init)}
+
+  // حلقة شرطها في الآخر: No ترجع، Yes تخرج
+  function until(init,steps,cond,out,input){
+    var y=150, s=top(input,init);
+    steps.forEach(function(t){s+=down(y,y+30)+proc(y+30,t);y+=66});
+    s+=down(y,y+20); var d=y+20;
+    s+=dia(d,cond)+path('M90 '+(d+32)+' H24 V165 H176')+no(62,d+24)+down(d+64,d+88)+yes(200,d+80);
+    s+=io(d+88,out)+down(d+124,d+142)+term(d+142,'End');
+    return wrap(d+186,s);
+  }
+  function xn(){
+    var s=top('Input n','x = 5')+down(150,180)+dia(180,'x > n ?')+down(244,268)+yes(200,260)+proc(268,'x = x - 2')
+      +path('M270 212 H330 V322 H184')+no(298,204)+down(304,340)+io(340,'Print n, x')+down(376,394)+proc(394,'n = n - 1')+down(430,450)
+      +dia(450,'n < 1 ?')+path('M90 482 H24 V165 H176')+no(62,474)+down(514,538)+yes(200,530)+io(538,'Print n, x')+down(574,592)+term(592,'End');
+    return wrap(636,s);
+  }
+  function whileAB(){
+    var s=top('Input a, b','m = 0')+down(150,180)+dia(180,'a >= b ?')+down(244,270)+yes(200,262)+proc(270,'a = a - b ; m = m + 1')
+      +path('M180 306 V322 H24 V165 H176')+path('M270 212 H340 V358 H180 V370')+no(300,204)+io(370,'Print m, a')+down(406,424)+term(424,'End');
+    return wrap(468,s);
+  }
+  function largest(){
+    var s=top('Input A, B, C','LARGEST = A')+down(150,168)+dia(168,'B > LARGEST ?')
+      +path('M90 200 H66 V246')+yes(72,192)+proc(246,'LARGEST = B',66,116)
+      +path('M270 200 H330 V302 H184')+no(298,192)+path('M66 282 V302 H176')
+      +down(302,322)+dia(322,'C > LARGEST ?')
+      +path('M90 354 H66 V400')+yes(72,346)+proc(400,'LARGEST = C',66,116)
+      +path('M270 354 H330 V456 H184')+no(298,346)+path('M66 436 V456 H176')
+      +down(456,476)+io(476,'Print LARGEST')+down(512,530)+term(530,'End');
+    return wrap(574,s);
+  }
+  window.flowchartVisualForQuestion=function(id){
+    if(id===218)return whileAB();
+    if(id===221)return largest();
+    if(id===222||id===223)return until('Result = 1',['Result = Result * N','N = N - 1'],'N <= 0 ?','Print Result, N','Input N');
+    if(id===224)return until('x = 0',['x = x + n','Print n, x','n = n - 1'],'n < 1 ?','Print n, x','Input n');
+    if(id===225||id===226)return xn();
+    return old.apply(this,arguments);
+  };
+})();
+</script>
+
+<script>
+// استبدال سؤال توزيع الدرجات (111) بسؤال من المادة
+(function(){
+  var q=QUESTIONS.find(function(x){return x.id===111});
+  if(q)Object.assign(q,{q:'A group of 4 bits is called a ______.',opts:['Byte','Nibble','Word','Kilobyte'],ans:1,clue:'Data Units',
+    expAr:'مجموعة من 4 بت اسمها Nibble، وهي نصف البايت (8 بت).',
+    expEn:'A group of 4 bits is called a nibble, which is half a byte (8 bits).'});
+})();
+</script>
 <script src="js/home-hero.js"></script>
 <script src="js/topic-map.js"></script>
 
@@ -444,6 +512,200 @@
     .catch(function(){});
   new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+</script>
+<script>
+// المدرّب: مراجعة متباعدة للأخطاء + نسبة الجاهزية
+document.addEventListener('DOMContentLoaded',function(){
+  var KEY='it101-sr', HOUR=36e5, DAY=24*HOUR, sr={};
+  try{sr=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(sr))}catch(e){}}
+  // الأخطاء القديمة تبقى مستحقة على طول
+  Object.keys(appState.mistakes).forEach(function(id){if(!sr[id])sr[id]={due:Date.now(),wrong:1,level:0}});
+  save();
+  function record(q,ok){
+    var s=sr[q.id], now=Date.now();
+    if(!ok){
+      var w=s?s.wrong+1:1;           // تاني غلطة ترجع أسرع: 4 ساعات بدل يوم
+      sr[q.id]={due:now+(w>1?4*HOUR:DAY),wrong:w,level:0};
+    }else if(s&&now>=s.due){
+      if(++s.level>=2)delete sr[q.id]; else s.due=now+3*DAY;
+    }
+    save();
+  }
+  function dueList(){var now=Date.now();return QUESTIONS.filter(function(q){return sr[q.id]&&sr[q.id].due<=now})}
+
+  var card=document.createElement('section');
+  card.id='coach';
+  card.style.cssText='margin:16px 0;padding:20px;border:var(--hairline);border-radius:16px;background:var(--surface-container-low)';
+  document.querySelector('#tab-dashboard .hero').after(card);
+  var dlg=document.createElement('dialog');
+  dlg.style.cssText='width:min(560px,92vw);max-height:85vh;overflow:auto;padding:20px;border:var(--hairline);border-radius:16px;background:var(--bg-main);color:inherit';
+  document.body.appendChild(dlg);
+
+  function el(tag,text,css){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(css)e.style.cssText=css;return e}
+  function btn(text,cls,fn){var b=el('button',text);b.type='button';b.className=cls;b.onclick=fn;return b}
+  function en(){return appState.expLang==='en'}
+  function t(ar,eng){return en()?eng:ar}
+
+  function render(){
+    if(!appState.totalAttempts&&!Object.keys(appState.mistakes).length&&Object.keys(sr).length){sr={};save()} // بعد تصفير التقدم
+    var done=0, weak=null;
+    Object.keys(CAT_LABELS).filter(function(c){return c!=='all'}).forEach(function(c){
+      var qs=QUESTIONS.filter(function(q){return q.cat===c});
+      var ok=qs.filter(function(q){return appState.solvedMap[q.id]===true}).length;
+      done+=ok;
+      var r=qs.length?ok/qs.length:1;
+      if(!weak||r<weak.r||(r===weak.r&&qs.length>weak.n))weak={c:c,r:r,n:qs.length};
+    });
+    var ready=Math.round(done/QUESTIONS.length*100), due=dueList().length, later=Object.keys(sr).length-due;
+    card.textContent='';
+    card.append(el('h2',t('جاهزيتك للامتحان: ','Exam readiness: ')+ready+'%','margin:0 0 6px'));
+    card.append(el('p',t('محسوبة من الأسئلة اللي آخر إجابة ليك فيها صح.','Based on questions whose last answer was correct.'),'margin:0 0 12px;color:var(--on-surface-variant)'));
+    if(ready<100){
+      card.append(el('p',t('ابدأ بأضعف محور: ','Start with your weakest topic: ')+(en()?CAT_LABELS[weak.c].en:CAT_LABELS[weak.c].ar)+' ('+Math.round(weak.r*100)+'%)','margin:0 0 10px;font-weight:700'));
+      card.append(btn(t('ذاكر المحور ده','Study this topic'),'btn',function(){
+        document.getElementById('quiz-mode').value='practice';document.getElementById('quiz-cat').value=weak.c;document.getElementById('quiz-type').value='all';
+        switchTab('quiz');onQuizConfigChange();window.scrollTo({top:0});
+      }));
+    }
+    var line=due?t('أخطاء جه وقت مراجعتها: ','Mistakes due now: ')+due
+      :later?t('مفيش مراجعة دلوقتي. راجعين لك بعدين: ','Nothing due now. Coming back later: ')+later
+      :t('مفيش أخطاء مستنية مراجعة.','No mistakes waiting for review.');
+    card.append(el('p',line,'margin:16px 0 10px'));
+    if(due)card.append(btn(t('راجع أخطاءك دلوقتي','Review them now'),'btn btn-primary',review));
+  }
+
+  function review(){
+    var list=dueList(), i=0, right=0;
+    function show(){
+      dlg.textContent='';dlg.dir=en()?'ltr':'rtl';
+      var q=list[i];
+      if(!q){
+        dlg.append(el('h2',t('خلصت المراجعة','Review done')),el('p',right+' / '+list.length),btn(t('تمام','Close'),'btn btn-primary',function(){dlg.close()}));
+        return;
+      }
+      var close=btn(t('إغلاق','Close'),'btn btn-sm',function(){dlg.close()});close.style.marginTop='12px';
+      var head=el('p',(i+1)+' / '+list.length,'color:var(--on-surface-variant)');
+      var title=el('h3',q.q);title.dir='auto';
+      dlg.append(head,title);
+      var opts=q.opts.map(function(o,k){
+        var b=btn(o,'btn',function(){
+          var ok=k===q.ans;
+          appState.totalAttempts++;
+          if(ok){right++;appState.totalCorrect++;appState.solvedMap[q.id]=true;
+            if(appState.mistakes[q.id]!==undefined&&++appState.mistakes[q.id]>=2)delete appState.mistakes[q.id];}
+          else{appState.solvedMap[q.id]=false;appState.mistakes[q.id]=0;}
+          record(q,ok);saveState();renderDashboard();
+          opts.forEach(function(x,j){x.disabled=true;if(j===q.ans)x.textContent='✅ '+q.opts[j];else if(j===k)x.textContent='❌ '+q.opts[j]});
+          var exp=el('p',en()?q.expEn:q.expAr);exp.dir='auto';
+          dlg.insertBefore(exp,close);dlg.insertBefore(btn(t('التالي','Next'),'btn btn-primary',function(){i++;show()}),close);close.style.marginInlineStart='8px';
+        });
+        b.dir='auto';b.style.cssText='display:block;width:100%;margin:8px 0';
+        return b;
+      });
+      opts.forEach(function(b){dlg.append(b)});
+      dlg.append(close);
+    }
+    show();dlg.showModal();
+  }
+  dlg.addEventListener('close',render);
+
+  // تسجيل الإجابات من التدريب وبنك الأخطاء والامتحان
+  function hook(name,current){
+    var f=window[name];
+    window[name]=function(){
+      var before=appState.totalAttempts, r=f.apply(this,arguments);
+      if(appState.totalAttempts>before){current().forEach(function(x){record(x[0],x[1])});render()}
+      return r;
+    };
+  }
+  hook('selectPracticeOption',function(){var q=practiceList[practiceIdx];return [[q,practiceSelected===q.ans]]});
+  hook('answerMistake',function(){var q=QUESTIONS.find(function(x){return x.id===mistakePinned});return [[q,mistakeSelected===q.ans]]});
+  hook('submitExam',function(){return examQuestions.map(function(q,i){return [q,examAnswers[i]===q.ans]})});
+  var sw=window.switchTab;window.switchTab=function(){var r=sw.apply(this,arguments);render();return r};
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  setInterval(render,60000);
+  render();
+});
+</script>
+<script>
+// تقرير الامتحان الكامل + المحاور الضعيفة في "تقدمي"
+document.addEventListener('DOMContentLoaded',function(){
+  var cats=Object.keys(CAT_LABELS).filter(function(c){return c!=='all'}), last=false;
+  function en(){return appState.expLang==='en'}
+  function t(ar,eng){return en()?eng:ar}
+  function name(c){return en()?CAT_LABELS[c].en:CAT_LABELS[c].ar}
+  function el(tag,text,css){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(css)e.style.cssText=css;return e}
+  function row(c,ok,total,note){
+    var p=total?Math.round(ok/total*100):0, d=el('div',null,'margin:12px 0');
+    d.append(el('div',name(c)+' — '+(total?p+'% ('+ok+' / '+total+')':note)));
+    var tr=el('span',null,'display:block');tr.className='progress-track';
+    var f=el('span',null,'display:block;height:100%;width:'+p+'%;background:'+(p>=80?'#22c55e':p>=60?'#eab308':'#ef4444'));f.className='progress-fill';
+    tr.append(f);d.append(tr);return d;
+  }
+
+  // المحاور الضعيفة
+  var weak=el('section',null,'margin:16px 0;padding:20px;border:var(--hairline);border-radius:16px;background:var(--surface-container-low)');
+  weak.id='weak-topics';
+  var tab=document.getElementById('tab-progress');if(tab)tab.prepend(weak);
+  function progress(){
+    weak.textContent='';
+    weak.append(el('h2',t('المحاور اللي محتاجة مذاكرة','Topics that need work'),'margin:0 0 6px'));
+    var list=cats.map(function(c){
+      var done=QUESTIONS.filter(function(q){return q.cat===c&&typeof appState.solvedMap[q.id]==='boolean'});
+      return {c:c,n:done.length,ok:done.filter(function(q){return appState.solvedMap[q.id]}).length};
+    });
+    var bad=list.filter(function(x){return x.n&&x.ok/x.n<0.7}).sort(function(a,b){return a.ok/a.n-b.ok/b.n});
+    var fresh=list.filter(function(x){return !x.n});
+    if(!bad.length)weak.append(el('p',fresh.length===cats.length?t('حل شوية أسئلة الأول عشان تظهر نقاط ضعفك.','Answer some questions first to see your weak topics.'):t('مفيش محور تحت 70% من اللي حليته.','No tried topic is below 70%.')));
+    bad.forEach(function(x){
+      var d=row(x.c,x.ok,x.n),b=el('button',t('ذاكر المحور','Study topic'),'margin-top:8px');b.type='button';b.className='btn btn-sm';
+      b.onclick=function(){document.getElementById('quiz-mode').value='practice';document.getElementById('quiz-cat').value=x.c;document.getElementById('quiz-type').value='all';switchTab('quiz');onQuizConfigChange();window.scrollTo({top:0})};
+      d.append(b);weak.append(d);
+    });
+    if(fresh.length&&fresh.length<cats.length)weak.append(el('p',t('لسه ما جربتش: ','Not tried yet: ')+fresh.map(function(x){return name(x.c)}).join('، '),'color:var(--on-surface-variant)'));
+  }
+
+  // التقرير الكامل بعد التسليم
+  function report(){
+    var card=document.getElementById('result-card'), old=document.getElementById('full-report');
+    if(old)old.remove();
+    if(!card||!last||!examSubmitted||!examQuestions.length)return;
+    var box=el('div',null,'margin-top:20px;text-align:start');box.id='full-report';box.dir=en()?'ltr':'rtl';
+    var right=0,blank=0,wrong=[];
+    examQuestions.forEach(function(q,i){
+      if(examAnswers[i]===q.ans)right++;
+      else{if(examAnswers[i]===undefined)blank++;wrong.push([q,examAnswers[i],i])}
+    });
+    box.append(el('p','✅ '+t('صح: ','Correct: ')+right+'   ❌ '+t('غلط: ','Wrong: ')+(wrong.length-blank)+'   ⬜ '+t('فاضي: ','Blank: ')+blank,'font-weight:700'));
+    box.append(el('h3',t('أداؤك في كل محور','Score by topic')));
+    cats.forEach(function(c){
+      var qs=examQuestions.map(function(q,i){return [q,i]}).filter(function(x){return x[0].cat===c});
+      if(qs.length)box.append(row(c,qs.filter(function(x){return examAnswers[x[1]]===x[0].ans}).length,qs.length));
+    });
+    if(wrong.length)box.append(el('h3',t('الأسئلة اللي فاتتك','Questions you missed')));
+    wrong.forEach(function(w){
+      var q=w[0], d=el('details',null,'margin:8px 0;padding:12px;border:var(--hairline);border-radius:12px');
+      var s=el('summary',(w[2]+1)+'. '+q.q);s.dir='auto';
+      var mine=el('p','❌ '+(w[1]===undefined?t('ما جاوبتش','Not answered'):q.opts[w[1]]));
+      var ok=el('p','✅ '+q.opts[q.ans]), exp=el('p',en()?q.expEn:q.expAr);
+      mine.dir=ok.dir=exp.dir='auto';
+      d.append(s,mine,ok,exp);box.append(d);
+    });
+    card.append(box);
+  }
+
+  var submit=window.submitExam;
+  window.submitExam=function(){
+    var was=examSubmitted, r=submit.apply(this,arguments);
+    if(!was&&examSubmitted){last=true;report();progress()}
+    return r;
+  };
+  var run=window.runExamSession;window.runExamSession=function(){last=false;var r=run.apply(this,arguments);report();return r};
+  var sw=window.switchTab;window.switchTab=function(){var r=sw.apply(this,arguments);progress();return r};
+  new MutationObserver(function(){progress();report()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  progress();
+});
 </script>
 </body>
 </html>
