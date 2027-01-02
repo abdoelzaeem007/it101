@@ -1,6 +1,6 @@
-const CACHE='it101-v10';
+const CACHE='it101-v11';
 // ملف التنين منفصل، عشان لو ناقص باقي الموقع يتحفظ عادي
-const EXTRA=['js/dragon.js',...['sleep','wake','fire','perch','face'].map(n=>`img/dragon/${n}.webp`)];
+const EXTRA=['js/dragon.js'];
 const FILES=["./", "index.html", "manifest.webmanifest", "favicon.svg", "css/style.css", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/logo.svg", "js/app-core.js", "js/exam-resume.js", "js/extras.js", "js/exam-setup.js", "js/exam-submit.js", "js/header-settings.js", "js/home-hero.js", "js/navigation.js", "js/study-tools.js", "js/summaries.js", "js/topic-map.js", "js/translation.js", "summaries/sum-bi.html", "summaries/sum-en.html"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).then(()=>c.addAll(EXTRA).catch(()=>{}))))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
