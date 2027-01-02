@@ -54,7 +54,7 @@ const css = `
  position:fixed;inset:auto 0 var(--nav) 0;height:0;z-index:900;direction:rtl;font-family:inherit}
 #itd *{box-sizing:border-box}
 #itd[hidden],#itd [hidden]{display:none!important}
-#itd .nap{position:absolute;bottom:-5px;left:10px;width:min(150px,40vw);aspect-ratio:512/187;
+#itd .nap{position:absolute;bottom:-7px;left:var(--napx,10px);width:var(--napw,150px);aspect-ratio:512/187;
  border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 0 7px #ff4d1f66)}
 #itd .nap img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:itdB 3.8s ease-in-out infinite}
 #itd .nap .body{clip-path:polygon(0 0,100% 0,100% 62%,66% 62%,66% 100%,0 100%)}
@@ -62,7 +62,7 @@ const css = `
 #itd .nap i{position:absolute;left:24%;top:0;color:var(--z);font:700 15px system-ui;opacity:0;text-shadow:0 0 8px var(--z);animation:itdZ 3s ease-out infinite}
 #itd .nap i:nth-of-type(2){animation-delay:1s;font-size:19px}
 #itd .nap i:nth-of-type(3){animation-delay:2s;font-size:23px}
-#itd .tip{position:absolute;left:12px;bottom:64px;max-width:230px;padding:9px 13px;color:#fff;font:14px/1.6 inherit;cursor:pointer;
+#itd .tip{position:absolute;left:var(--napx,12px);bottom:88px;max-width:230px;padding:9px 13px;color:#fff;font:14px/1.6 inherit;cursor:pointer;
  background:#0b1120e6;border:1.5px solid var(--f2);border-radius:14px 14px 14px 3px;box-shadow:0 0 14px #ff5a1f88}
 #itd .panel{position:absolute;bottom:8px;left:8px;width:min(370px,calc(100vw - 16px));
  height:min(520px,calc(100dvh - var(--nav) - 150px));display:flex;flex-direction:column;color:#eaf0ff;
@@ -118,6 +118,12 @@ function place() {
     });
   const r = nav && nav.getBoundingClientRect();
   root.style.setProperty("--nav", (r && r.height ? innerHeight - r.top : 0) + "px");
+  // التنين ينام في نص الشريط نفسه، مهما كان عرض الشاشة
+  if (r && r.width) {
+    const w = Math.min(180, r.width * 0.46);
+    root.style.setProperty("--napw", w + "px");
+    root.style.setProperty("--napx", r.left + (r.width - w) / 2 + "px");
+  }
 }
 
 // رسائل المساعدة
@@ -135,18 +141,66 @@ function schedule() {
   }, (a + Math.random() * (b - a)) * 1000);
 }
 
-// نفثة النار
-function burst(x, y) {
-  if (calm) return;
-  for (let i = 0; i < 60; i++) {
-    const p = document.createElement("div"), d = 20 + Math.random() * 62;
-    p.className = "spark";
-    p.style.cssText = `width:${d}px;height:${d}px;left:${x - d / 2}px;top:${y - d / 2}px`;
-    root.append(p);
-    p.animate([{ transform: "scale(.4)", opacity: 1 },
-      { transform: `translate(${(Math.random() - .5) * 340}px,${(Math.random() - .35) * 260}px) scale(1.3)`, opacity: 0 }],
-      { duration: 420 + Math.random() * 180, easing: "ease-out", fill: "forwards" }).onfinish = () => p.remove();
-  }
+// نفثة النار: لهب خارج من بق التنين، وبعدين يجري على إطار الشات
+function flameSprite(inner, mid) {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, inner); g.addColorStop(.45, mid); g.addColorStop(1, "rgba(160,0,0,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+}
+const FLAMES = [flameSprite("rgba(255,255,225,1)", "rgba(255,205,60,.85)"),
+  flameSprite("rgba(255,190,50,.95)", "rgba(255,95,0,.65)"),
+  flameSprite("rgba(255,80,20,.85)", "rgba(200,20,0,.45)")];
+
+function breathe(mouth, box) {
+  return new Promise(done => {
+    const cv = document.createElement("canvas"), x = cv.getContext("2d"), k = Math.min(devicePixelRatio || 1, 2);
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:920";
+    cv.width = innerWidth * k; cv.height = innerHeight * k; document.body.append(cv); x.scale(k, k);
+    const parts = [], rnd = (a, b) => a + Math.random() * (b - a);
+    const add = (px, py, vx, vy, size, life) => parts.push({ px, py, vx, vy, size, life, age: 0 });
+    // نقطة على إطار الشات: من نص الحافة العليا ونازل على الناحيتين (side = -1 شمال، 1 يمين)
+    const edge = (t, side) => {
+      const half = box.width / 2, len = half + box.height + half, d = t * len, cx = box.left + half;
+      if (d < half) return [cx + side * d, box.top];
+      if (d < half + box.height) return [cx + side * half, box.top + d - half];
+      return [cx + side * (half - (d - half - box.height)), box.bottom];
+    };
+    let start, last, front = 0;
+    function frame(now) {
+      start ??= now; last ??= now;
+      const t = now - start, dt = Math.min((now - last) / 1000, .034); last = now;
+      if (t < 380) {                       // اللهب من البق، بيمسح أعلى الشات
+        const tx = box.left + box.width * (.1 + .8 * t / 380), ty = box.top + 40;
+        const ang = Math.atan2(ty - mouth.y, tx - mouth.x), dist = Math.hypot(tx - mouth.x, ty - mouth.y);
+        for (let i = 0; i < 12; i++) {
+          const a = ang + rnd(-.16, .16), v = dist * rnd(2.6, 4.4);
+          add(mouth.x, mouth.y, Math.cos(a) * v, Math.sin(a) * v, rnd(8, 16), rnd(.2, .36));
+        }
+      }
+      if (t > 180 && t < 760) {            // النار تجري على الإطار
+        const next = Math.min(1, (t - 180) / 520);
+        for (let i = 0; i < 12; i++) for (const side of [-1, 1]) {
+          const [px, py] = edge(front + (next - front) * (i / 12), side);
+          add(px + rnd(-6, 6), py + rnd(-6, 6), rnd(-30, 30), rnd(-90, -20), rnd(14, 32), rnd(.18, .42));
+        }
+        front = next;
+      }
+      x.clearRect(0, 0, innerWidth, innerHeight);
+      x.globalCompositeOperation = "lighter";
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.age += dt;
+        const q = p.age / p.life;
+        if (q >= 1) { parts.splice(i, 1); continue; }
+        p.px += p.vx * dt; p.py += p.vy * dt; p.vy -= 160 * dt; p.vx *= .97;
+        const size = p.size * (.7 + q * 1.9);
+        x.globalAlpha = (1 - q) * .9;
+        x.drawImage(FLAMES[q < .25 ? 0 : q < .6 ? 1 : 2], p.px - size / 2, p.py - size * .65, size, size * 1.3);
+      }
+      if (t < 760 || parts.length) requestAnimationFrame(frame); else { cv.remove(); done(); }
+    }
+    requestAnimationFrame(frame);
+  });
 }
 
 // طيران ولفة بين نقطتين
@@ -174,11 +228,20 @@ async function open() {
   const to = perch.getBoundingClientRect();
   nap.hidden = true;
   await fly(from, to, 360);                         // ب) الطيران واللفة
-  const h = root.getBoundingClientRect().top, r = panel.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top - h + 30);      // ج) النار
+  if (!calm) {                                      // ج) النار
+    const rest = perch.src;
+    perch.src = IMG.wake; await perch.decode().catch(() => {});
+    const m = perch.getBoundingClientRect(), r = panel.getBoundingClientRect();
+    panel.style.visibility = "";
+    // الشات يتكشف مع النار، والتنين يفضل ظاهر
+    const parts = [...panel.children].filter(c => c !== perch);
+    parts.forEach(c => c.animate([{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], { duration: 650 }));
+    panel.animate([{ backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }, { backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none", offset: .4 }, {}], { duration: 650 });
+    // بق التنين في صورة الصحيان: 22% من العرض و40% من الطول
+    await breathe({ x: m.left + m.width * .22, y: m.top + m.height * .4 }, r);
+    perch.src = rest;                               // د) الاستقرار
+  }
   panel.style.visibility = "";
-  if (!calm) panel.animate([{ clipPath: "circle(0% at 50% 0%)" }, { clipPath: "circle(150% at 50% 0%)" }], { duration: 500 });
-  await wait(500);                                  // د) الاستقرار
   img.src = IMG.sleep; img.style.cssText = ""; tail.hidden = false;
   busy = false;
 }
