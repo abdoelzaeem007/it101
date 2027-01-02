@@ -79,6 +79,7 @@ if(ac)setTimeout(function(){if(ac.state!=='running')t.querySelector('.term').app
     <button type="button" class="tab-btn" data-tab="flashcards" onclick="switchTab('flashcards')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v13H3zM8 4h13v13"/></svg><span data-i18n="navCards">البطاقات التعليمية</span> <span class="badge-pill" id="badge-fc">0</span></button>
     <button type="button" class="tab-btn" data-tab="lab" onclick="switchTab('lab')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6a7 7 0 010 14H5zM2 9h3M2 15h3M18 12h4"/></svg><span data-i18n="navLab">مختبر البوابات المنطقية</span></button>
     <button type="button" class="tab-btn" data-tab="summaries" onclick="switchTab('summaries')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span data-i18n="navSum">الملخصات الدراسية</span></button>
+    <button type="button" class="tab-btn" data-tab="lectures" onclick="switchTab('lectures')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4"/></svg><span>المحاضرات</span></button>
   </nav>
 
   <div id="toast-msg" class="toast-bar" role="status" aria-live="polite"></div>
@@ -318,6 +319,11 @@ if(ac)setTimeout(function(){if(ac.state!=='running')t.querySelector('.term').app
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- LECTURES -->
+  <section id="tab-lectures" class="tab-panel">
+    <iframe id="lec-frame" title="المحاضرات"></iframe>
   </section>
 
   <!-- SUMMARIES -->
@@ -747,6 +753,22 @@ document.addEventListener('DOMContentLoaded',function(){
   new MutationObserver(function(){progress();report()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   progress();
 });
+</script>
+<style>
+body.lec-page{overflow:hidden}
+body.lec-page #lec-frame{position:fixed;top:0;left:0;width:100%;height:calc(100% - 94px - env(safe-area-inset-bottom,0px));border:0;background:#f8fafc;z-index:200}
+body.lec-page .nav-tabs.open{z-index:210!important}
+</style>
+<script>
+(function(){
+  const sec=document.getElementById('tab-lectures'),f=document.getElementById('lec-frame');
+  new MutationObserver(()=>{
+    const on=sec.classList.contains('active');
+    document.body.classList.toggle('lec-page',on);
+    if(on&&!f.src)f.src='summaries/lectures.html';
+    if(on)document.querySelector('.nav-tabs').classList.remove('open');
+  }).observe(sec,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
