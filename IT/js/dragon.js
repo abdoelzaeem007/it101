@@ -23,61 +23,143 @@
     ['🐞 لقيت إجابة غلط، أبلّغ إزاي؟','🐞 How do I report a wrong answer?','دوس "⚠️ بلّغ عن خطأ" عند السؤال نفسه.','Tap the "Report a mistake" (⚠️) button on that question.'],
     ['💌 إزاي أقيّم المنصة أو أشاركها؟','💌 How do I rate or share it?','في الصفحة الرئيسية هتلاقي "قيّمنا" و"شارك المنصة".','Find "Feedback" and "Share" on the home page.',see('.share-btn:last-of-type')]]]
   ];
-  const svg='<svg viewBox="0 0 64 64" aria-hidden="true"><path class="dw l" d="M22 34C6 16 3 30 5 40c6-4 10-2 17 2z" fill="#991b1b"/><path class="dw r" d="M42 34c16-18 19-4 17 6-6-4-10-2-17 2z" fill="#991b1b"/><path d="M22 16l-4-12 11 8zM42 16l4-12-11 8z" fill="#fbbf24"/><ellipse cx="32" cy="44" rx="14" ry="15" fill="#dc2626"/><ellipse cx="32" cy="48" rx="8" ry="10" fill="#fca5a5"/><circle cx="32" cy="24" r="16" fill="#ef4444"/><g class="eyes"><circle cx="25" cy="21" r="4" fill="#fff"/><circle cx="39" cy="21" r="4" fill="#fff"/><circle cx="26" cy="22" r="2" fill="#111"/><circle cx="38" cy="22" r="2" fill="#111"/></g><ellipse cx="32" cy="32" rx="9" ry="6" fill="#dc2626"/><circle cx="29" cy="31" r="1.4" fill="#7f1d1d"/><circle cx="35" cy="31" r="1.4" fill="#7f1d1d"/></svg>';
+  const src=n=>'img/dg-'+n+'.png';
+  ['sleep','fly','fire'].forEach(n=>{new Image().src=src(n)});
   document.head.insertAdjacentHTML('beforeend',`<style>
-#dg-btn{position:fixed;left:12px;bottom:calc(100px + env(safe-area-inset-bottom,0px));width:68px;height:68px;border:0;background:none;padding:0;cursor:pointer;z-index:150;animation:dgf 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(220,38,38,.5))}
-#dg-btn svg{width:100%}#dg-btn i{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:20px;opacity:0;pointer-events:none}
-#dg-btn.fire i,#dg-btn.sleep i{opacity:1;animation:dgp .8s ease-out infinite}
-.dw{animation:dgw 1s ease-in-out infinite;transform-origin:22px 38px}.dw.r{transform-origin:42px 38px;animation-name:dgw2}
-.eyes{transform-origin:32px 21px;animation:dgb 4s infinite}#dg-btn.sleep .eyes{animation:none;transform:scaleY(.12)}#dg-btn.sleep .dw{animation:none}
-#dg-box{position:fixed;left:10px;right:10px;max-width:380px;bottom:calc(174px + env(safe-area-inset-bottom,0px));max-height:min(60vh,460px);display:flex;flex-direction:column;background:#111827;color:#f1f5f9;border:2px solid #dc2626;border-radius:16px;z-index:160;box-shadow:0 14px 40px rgba(0,0,0,.5);overflow:hidden}
+#dg-btn{position:fixed;left:14px;bottom:calc(94px + env(safe-area-inset-bottom,0px));width:104px;border:0;background:none;padding:0;cursor:pointer;z-index:206;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+#dg-btn img{display:block;width:100%;animation:dgbr 3s ease-in-out infinite;transform-origin:bottom}
+#dg-btn i{position:absolute;top:-16px;left:8px;font:bold 16px sans-serif;color:#60a5fa;pointer-events:none;animation:dgz 2.4s ease-out infinite}
+#dg-btn.awake i,#dg-btn.spin i,#dg-btn.sit i{display:none}#dg-btn.awake{width:88px}
+#dg-btn.spin{width:130px}#dg-btn.spin img{animation:dgs .6s ease-in-out}
+#dg-btn.sit{width:84px;left:calc(50% - 42px)}#dg-btn.sit img{animation:dgfl 2.4s ease-in-out infinite}
+#dg-tip{position:fixed;left:70px;bottom:calc(142px + env(safe-area-inset-bottom,0px));max-width:220px;background:#1f2937;color:#f1f5f9;border:1px solid #f97316;border-radius:12px 12px 12px 2px;padding:7px 11px;font-size:.8rem;z-index:169;cursor:pointer}
+#dg-tip[hidden]{display:none}
+#dg-box{position:fixed;left:8px;right:8px;max-width:440px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:min(68vh,560px);max-height:max(340px,calc(100% - 236px));display:flex;flex-direction:column;background:#f4f4f2;color:#1f2937;border-radius:20px;z-index:205;box-shadow:0 0 18px #f9731688,0 16px 44px rgba(0,0,0,.5);overflow:hidden}
 #dg-box[hidden],#dg-btn[hidden]{display:none}
-#dg-head{display:flex;justify-content:space-between;align-items:center;background:#dc2626;color:#fff;padding:8px 14px;font-weight:bold}
-#dg-head button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
-#dg-log{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-#dg-log>*{flex:none}.dg-m{background:#1f2937;border-radius:12px;padding:8px 12px;white-space:pre-line;font-size:.9rem}.dg-me{background:#7f1d1d}
-.dg-q,.dg-go{background:transparent;color:inherit;border:1px solid #ef4444;border-radius:20px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-align:start}
-.dg-go{background:#dc2626;color:#fff;align-self:flex-start}.dg-h{font-size:.75rem;color:#fca5a5;margin-top:4px}
-@keyframes dgf{50%{transform:translateY(-7px)}}@keyframes dgw{50%{transform:rotate(18deg)}}@keyframes dgw2{50%{transform:rotate(-18deg)}}@keyframes dgb{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes dgp{from{transform:translateY(4px) scale(.7)}to{transform:translateY(-10px) scale(1.2)}}
-@media(prefers-reduced-motion:reduce){#dg-btn,#dg-btn *{animation:none!important}}
+body:has(#dg-box:not([hidden])) .floating-bottom-nav{visibility:hidden!important}
+#dg-head{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;padding:14px}
+#dg-av{width:46px;height:46px;border-radius:50%;background:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:26px}
+#dg-name{flex:1;line-height:1.5}#dg-name b{display:block;font-size:1.05rem}#dg-name small::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-inline-end:6px}
+#dg-head button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px}
+#dg-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#dg-log>*{flex:none}.dg-m{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:11px 14px;white-space:pre-line;font-size:.98rem;line-height:1.7;max-width:90%;align-self:flex-start}.dg-me{background:#991b1b;color:#fff;border:0;align-self:flex-end}
+.dg-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dg-q,.dg-go{background:#fff;color:#7f1d1d;border:1px solid #f59e0b;border-radius:22px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer;text-align:start}
+.dg-go{background:#dc2626;color:#fff;border-color:#dc2626;align-self:flex-start}
+#dg-form{display:flex;gap:8px;padding:10px 12px 4px;background:#fff;border-top:1px solid #e5e7eb}
+#dg-in{flex:1;min-width:0;border:2px solid #f59e0b;border-radius:24px;padding:10px 16px;font:inherit;font-size:16px;background:#fff;color:#1f2937}
+#dg-send{width:46px;height:46px;border-radius:50%;border:0;background:#fbbf24;color:#7f1d1d;font-size:20px;cursor:pointer}
+#dg-note{background:#fff;color:#6b7280;font-size:.72rem;text-align:center;padding:4px 8px 8px}
+@keyframes dgbr{50%{transform:scaleY(1.07)}}@keyframes dgfl{50%{transform:translateY(-5px)}}@keyframes dgz{from{opacity:0;transform:translate(0,8px)}40%{opacity:1}to{opacity:0;transform:translate(14px,-14px)}}@keyframes dgs{from{transform:rotate(0) scale(.7)}to{transform:rotate(360deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){#dg-btn *{animation:none!important}}
 </style>`);
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-  const btn=el('button'),box=el('div'),log=el('div'),head=el('div'),title=el('span'),x=el('button',null,'×'),fx=el('i');
-  btn.id='dg-btn';btn.type='button';btn.innerHTML=svg;btn.appendChild(fx);
-  box.id='dg-box';box.hidden=true;box.setAttribute('role','dialog');head.id='dg-head';log.id='dg-log';x.type='button';
-  head.append(title,x);box.append(head,log);document.body.append(box,btn);
+  const btn=el('button'),box=el('div'),log=el('div'),head=el('div'),title=el('b'),x=el('button',null,'×'),av=el('span',null,'🐉'),name=el('div'),status=el('small'),redo=el('button',null,'↺'),form=el('form'),input=el('input'),send=el('button',null,'➤'),note=el('div'),fx=el('i',null,'Zzz'),img=el('img'),tip=el('div');
+  btn.id='dg-btn';btn.type='button';img.alt='';btn.append(img,fx);tip.id='dg-tip';tip.hidden=true;
+  box.id='dg-box';box.hidden=true;box.setAttribute('role','dialog');head.id='dg-head';log.id='dg-log';x.type='button';redo.type='button';av.id='dg-av';name.id='dg-name';form.id='dg-form';input.id='dg-in';input.autocomplete='off';send.id='dg-send';note.id='dg-note';
+  name.append(title,status);head.append(av,name,redo,x);form.append(input,send);box.append(head,log,form,note);document.body.append(box,btn,tip);
   const en=()=>appState.expLang==='en';
-  function menu(){
-    QA.forEach(([ar,e,items])=>{
-      log.appendChild(el('div','dg-h',en()?e:ar));
-      items.forEach(q=>{const b=el('button','dg-q',en()?q[1]:q[0]);b.type='button';b.onclick=()=>ask(q);log.appendChild(b)});
-    });
+  const ALL=QA.flatMap(c=>c[2]);
+  // كلمات مفتاحية لكل سؤال بنفس ترتيبه
+  const KEYS=['شاشه رئيسيه تطبيق انزل ثبت install app home screen','نت انترنت اوفلاين offline internet','تحديث refresh update','امتحان اختبار exam mock','اخطاء غلطاتي mistake','اعلم علامه ارجعله flag mark','تقدم مستوي progress','ملخص summar','محاضر lecture pdf','لغه عربي انجليزي language english arabic','خط اكبر اصغر font size zoom','غلط خطا ابلغ بلغ report wrong','قيم تقييم شارك اقتراح rate share feedback'].map(k=>k.split(' '));
+  const norm=t=>t.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  function find(text){
+    const t=norm(text);let best=null,max=0;
+    ALL.forEach((q,i)=>{const score=KEYS[i].reduce((a,k)=>a+(t.includes(k)?k.length:0),0);if(score>max){max=score;best=q}});
+    return best;
+  }
+  let page=0;
+  function chips(){
+    const wrap=el('div','dg-chips');
+    [0,1,2,3,4,5].map(i=>ALL[(page*6+i)%ALL.length]).forEach(q=>{const b=el('button','dg-q',en()?q[1]:q[0]);b.type='button';b.onclick=e=>{e.stopPropagation();ask(q)};wrap.appendChild(b)});
+    const more=el('button','dg-q',en()?'↻ More questions':'↻ أسئلة تانية');more.type='button';
+    more.onclick=e=>{e.stopPropagation();page=(page+1)%3;const next=chips();wrap.replaceWith(next);next.scrollIntoView({block:'nearest'})};
+    wrap.appendChild(more);return wrap;
   }
   function start(){
-    log.textContent='';box.dir=en()?'ltr':'rtl';
-    title.textContent=en()?'🐉 IT Dragon':'🐉 تنين الآي تي';x.setAttribute('aria-label',en()?'Close':'إغلاق');
-    log.appendChild(el('div','dg-m',en()?'Hi! I’m the IT Dragon 🔥 Ask me about the platform:':'أهلاً! أنا تنين الآي تي 🔥 اسألني عن المنصة:'));
-    menu();log.scrollTop=0;
+    log.textContent='';box.dir=en()?'ltr':'rtl';page=0;
+    title.textContent=en()?'IT Dragon':'تنين الآي تي';status.textContent=en()?'Online — replies instantly':'متاح الآن — يرد فوراً';
+    x.setAttribute('aria-label',en()?'Close':'إغلاق');redo.setAttribute('aria-label',en()?'Restart':'ابدأ من جديد');send.setAttribute('aria-label',en()?'Send':'إرسال');
+    input.placeholder=en()?'Type your question…':'اكتب سؤالك هنا…';note.textContent=en()?'Automated answers about using the platform':'إجابات آلية عن استخدام المنصة';
+    log.appendChild(el('div','dg-m',en()?'Hi 👋 I’m the IT Dragon 🔥\nAsk me how to use the platform.':'أهلاً 👋 أنا تنين الآي تي 🔥\nاسألني عن أي حاجة في استخدام المنصة.'));
+    log.appendChild(chips());log.scrollTop=0;
   }
-  function ask(q){
-    const me=el('div','dg-m dg-me',en()?q[1]:q[0]),wait=el('div','dg-m','💨 …');
-    log.append(me,wait);me.scrollIntoView({block:'start'});
+  function ask(q,typed){
+    const me=el('div','dg-m dg-me',typed||(en()?q[1]:q[0])),wait=el('div','dg-m','💨 …');me.dir='auto';
+    log.append(me,wait);me.scrollIntoView({block:'nearest'});
     setTimeout(()=>{
-      wait.textContent=en()?q[3]:q[2];
-      if(q[4]){const g=el('button','dg-go',en()?'Take me there 🐉':'وديني هناك 🐉');g.type='button';g.onclick=e=>{e.stopPropagation();close();q[4]()};log.appendChild(g)}
-      const m=el('button','dg-q',en()?'↩️ Other questions':'↩️ أسئلة تانية');m.type='button';m.onclick=start;log.appendChild(m);
+      wait.textContent=q?(en()?q[3]:q[2]):(en()?'I only answer questions about using the platform. Pick one below 👇':'أنا بجاوب عن استخدام المنصة بس. اختار سؤال من دول 👇');
+      if(q&&q[4]){const g=el('button','dg-go',en()?'Take me there 🐉':'وديني هناك 🐉');g.type='button';g.onclick=e=>{e.stopPropagation();close();q[4]()};log.appendChild(g)}
+      log.appendChild(chips());
       log.scrollTop+=me.getBoundingClientRect().top-log.getBoundingClientRect().top-8;
     },500);
   }
-  let t;
-  function wake(){btn.classList.remove('sleep');fx.textContent='';clearTimeout(t);t=setTimeout(()=>{if(box.hidden){btn.classList.add('sleep');fx.textContent='💤'}},20000)}
-  function close(){box.hidden=true;wake()}
+  redo.onclick=start;
+  form.onsubmit=e=>{e.preventDefault();const t=input.value.trim();if(!t)return;input.value='';ask(find(t),t)};
+  input.onkeydown=e=>e.stopPropagation();
+  const perch=()=>{if(!box.hidden)btn.style.bottom=(innerHeight-box.getBoundingClientRect().top-14)+'px'};
+  addEventListener('resize',perch);
+  let timers=[];
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+  function pose(name,cls){img.src=src(name);btn.className=cls;btn.style.bottom=''}
+  const TIPS=[['محتاج مساعدة؟ 🐉','Need help? 🐉'],['مش عارف حاجة في الموقع؟ دوس عليا!','Lost on the site? Tap me!'],['عايز المحاضرات؟ أنا أوديك 📑','Looking for the lectures? 📑']];
+  let n=0;
+  // نايم، وكل 40 ثانية يقول رسالة صغيرة
+  function sleep(){
+    stop();tip.hidden=true;pose('sleep','');
+    later(function say(){
+      if(!btn.hidden){tip.textContent=TIPS[n++%TIPS.length][en()?1:0];tip.dir=en()?'ltr':'rtl';tip.hidden=false;later(()=>{tip.hidden=true},5000)}
+      later(say,40000);
+    },12000);
+  }
+  function close(){box.hidden=true;sleep()}
+  function open(){
+    stop();tip.hidden=true;pose('fly','awake');
+    later(()=>pose('fire','spin'),200);
+    later(()=>{
+      start();box.hidden=false;pose('fly','sit');
+      perch();
+    },800);
+  }
   btn.setAttribute('aria-label','تنين الآي تي');
-  btn.onclick=()=>{if(!box.hidden)return close();wake();fx.textContent='🔥';btn.classList.add('fire');setTimeout(()=>btn.classList.remove('fire'),900);start();box.hidden=false};
+  btn.onclick=()=>box.hidden?open():close();
+  tip.onclick=open;
   x.onclick=close;
   // يستخبى في الملخصات والمحاضرات ووضع التركيز والقائمة
-  const hide=()=>{const c=document.body.classList,h=c.contains('sum-page')||c.contains('lec-page')||c.contains('focus')||!!document.querySelector('.nav-tabs.open');if(btn.hidden!==h)btn.hidden=h;if(h)box.hidden=true};
+  const hide=()=>{const c=document.body.classList,h=c.contains('sum-page')||c.contains('lec-page')||c.contains('focus')||!!document.querySelector('.nav-tabs.open');if(btn.hidden===h)return;btn.hidden=h;if(h)close();else sleep()};
   new MutationObserver(hide).observe(document.body,{attributes:true,attributeFilter:['class']});
   const nav=document.querySelector('.nav-tabs');if(nav)new MutationObserver(hide).observe(nav,{attributes:true,attributeFilter:['class']});
-  hide();wake();
+  // تصغير التنين من الإعدادات
+  document.head.insertAdjacentHTML('beforeend',`<style>
+body.dg-mini #dg-btn{width:64px}body.dg-mini #dg-btn.awake{width:56px}body.dg-mini #dg-btn.spin{width:90px}body.dg-mini #dg-btn.sit{width:60px;left:calc(50% - 30px)}body.dg-mini #dg-tip{left:50px;bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+#dg-mood{position:fixed;left:12px;right:12px;max-width:340px;bottom:calc(100px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:#1f2937;color:#f1f5f9;border:2px solid #f97316;border-radius:18px;padding:10px 12px;z-index:220;cursor:pointer}
+#dg-mood img{width:84px;animation:dgfl 1s ease-in-out infinite}#dg-mood span{position:absolute;top:-18px;font-size:22px;animation:dgz 1.4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){#dg-mood *{animation:none!important}}
+</style>`);
+  let mini=false;try{mini=localStorage.getItem('it101-dragon-mini')==='1'}catch(e){}
+  const size=el('button','btn btn-sm');size.type='button';
+  function label(){
+    document.body.classList.toggle('dg-mini',mini);
+    size.textContent=en()?(mini?'🐉 Dragon: small':'🐉 Dragon: normal'):(mini?'🐉 التنين: صغير':'🐉 التنين: عادي');
+  }
+  size.onclick=()=>{mini=!mini;try{localStorage.setItem('it101-dragon-mini',mini?'1':'0')}catch(e){}label();perch()};
+  const settings=document.getElementById('settings-menu');
+  if(settings){settings.appendChild(size);document.getElementById('btn-settings').addEventListener('click',label);document.getElementById('btn-lang').addEventListener('click',()=>setTimeout(label))}
+  label();
+  // مزاج التنين بعد تسليم الامتحان
+  function mood(pct){
+    const old=document.getElementById('dg-mood');if(old)old.remove();
+    const good=pct>=70,m=el('div'),i=el('img');m.id='dg-mood';m.dir=en()?'ltr':'rtl';i.alt='';i.src=src(good?'fly':'sleep');
+    const text=good?(en()?`🔥 ${pct}%! Great job, champion!`:`🔥 ${pct}%! عاش يا وحش!`):(en()?`${pct}% — you can do it 💪 Review your mistakes and try again.`:`${pct}%، ولا يهمك 💪 راجع أخطاءك وجرب تاني.`);
+    m.append(i,el('div',null,text));
+    if(good)['8%','45%','85%'].forEach((x,k)=>{const sp=el('span',null,'✨');sp.style.left=x;sp.style.animationDelay=k*.3+'s';m.appendChild(sp)});
+    m.onclick=()=>m.remove();document.body.appendChild(m);setTimeout(()=>m.remove(),6000);
+  }
+  const submit=window.submitExam;
+  if(submit)window.submitExam=function(){
+    const before=appState.examsCompleted;submit.apply(this,arguments);
+    if(appState.examsCompleted>before)mood(appState.examHistory[0].percent);
+  };
+  sleep();hide();
 })();
