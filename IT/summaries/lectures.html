@@ -14,7 +14,7 @@ canvas{width:100%;display:block}#msg{text-align:center;padding:20px}
 <script src="../js/pdfjs/pdf.min.js"></script>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='../js/pdfjs/pdf.worker.min.js';
-pdfjsLib.getDocument('IT101-final-content.pdf').promise.then(doc=>{
+pdfjsLib.getDocument({url:'IT101-final-content.pdf',disableRange:true,disableStream:true}).promise.then(doc=>{
   document.getElementById('msg').remove();
   const io=new IntersectionObserver(list=>list.forEach(async e=>{
     const box=e.target;
