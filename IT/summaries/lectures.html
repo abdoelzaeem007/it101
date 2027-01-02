@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT101 — المحاضرات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:0 12px 24px;background:#f8fafc;color:#1e293b;font-family:Arial,sans-serif}
+.hero{background:#0f172a;color:#fff;margin:0 -12px 16px;padding:62px 16px 20px;border-bottom:5px solid #0ea5e9}
+.k{font-size:.75rem;color:#38bdf8;font-weight:bold}h1{font-size:1.4rem;margin:6px 0}.hero p{font-size:.85rem;color:#cbd5e1;margin:0}
+.dl{position:fixed;top:10px;left:10px;width:38px;height:38px;border-radius:10px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pg{max-width:900px;margin:0 auto 12px;aspect-ratio:4/3;background:#fff;border:1px solid #cbd5e1;overflow:hidden}
+canvas{width:100%;display:block}#msg{text-align:center;padding:20px}
+</style></head><body>
+<a class="dl" href="IT101-final-content.pdf" download="IT101_Final_Content.pdf" aria-label="تنزيل المحاضرات">⬇️</a>
+<div class="hero"><div class="k">IT101 — IT FUNDAMENTALS</div><h1>محاضرات الفاينل كاملة</h1><p>ملف PDF الأصلي</p></div>
+<div id="msg">جاري تحميل المحاضرات…</div><div id="pages"></div>
+<script src="../js/pdfjs/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='../js/pdfjs/pdf.worker.min.js';
+pdfjsLib.getDocument('IT101-final-content.pdf').promise.then(doc=>{
+  document.getElementById('msg').remove();
+  const io=new IntersectionObserver(list=>list.forEach(async e=>{
+    const box=e.target;
+    if(!e.isIntersecting){box.replaceChildren();box.dataset.on='';return}
+    if(box.dataset.on)return;box.dataset.on='1';
+    const page=await doc.getPage(+box.dataset.n),base=page.getViewport({scale:1});
+    const vp=page.getViewport({scale:box.clientWidth*Math.min(devicePixelRatio,2)/base.width});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    if(box.dataset.on)box.replaceChildren(c);
+  }),{rootMargin:'800px'});
+  for(let n=1;n<=doc.numPages;n++){const d=document.createElement('div');d.className='pg';d.dataset.n=n;document.getElementById('pages').append(d);io.observe(d)}
+}).catch(()=>document.getElementById('msg').textContent='المحاضرات ما اتحملتش، اتأكد من النت وجرب تاني');
+</script></body></html>
