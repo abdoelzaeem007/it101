@@ -13,29 +13,48 @@ const IMG = {
 const CFG = {
   nav: ".floating-bottom-nav",            // CSS selector لشريط التنقل السفلي. فاضي = اكتشاف تلقائي
   every: [30, 45],      // ثواني بين رسائل المساعدة
-  tips: [
-    "محتاج مساعدة في سؤال؟",
-    "معلق في مسألة Binary؟ دوس عليا!",
-    "عايز ألخصلك الجزء ده؟",
-    "لو بتحل Exam، أنا هنا لو وقفت!"
-  ],
-  /* ========= 4) ربط الذكاء الاصطناعي =========
-     استبدل الدالة بطلب لسيرفرك (Cloudflare Worker مثلاً). لا تضع مفتاح API هنا أبداً. */
-  ask: async q => {
-    const t = q.trim();
-    if (/^[01]{2,32}$/.test(t)) return `${t} بالعشري = ${parseInt(t, 2)}`;
-    if (/^\d{1,9}$/.test(t)) return `${t} بالثنائي = ${(+t).toString(2)}`;
-    return "لسه مش متوصل بالذكاء الاصطناعي. حالياً بحوّل بين العشري والثنائي: ابعتلي رقم.";
-  }
+  tips: ["محتاج مساعدة؟ 🐉", "محتاج مساعدة في استخدام المنصة؟", "عايز تعرف تثبت المنصة إزاي؟ دوس عليا 📲"]
 };
+
+/* ========= 4) الأسئلة الجاهزة وإجاباتها: [عربي، English، الإجابة، Answer، وديني هناك] ========= */
+  const tab=id=>()=>window.switchTab(id);
+  const gear=()=>{scrollTo(0,0);document.getElementById('btn-settings').click()};
+  const click=s=>()=>{const e=document.querySelector(s);if(e){e.scrollIntoView({block:'center'});e.click()}};
+  const see=s=>()=>{window.switchTab('dashboard');setTimeout(()=>{const e=document.querySelector(s);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},100)};
+  const QA=[
+   ['التثبيت والتشغيل','Install & offline',[
+    ['📲 إزاي أنزّل المنصة على الشاشة الرئيسية؟','📲 How do I add it to my home screen?','أندرويد (Chrome): دوس ⋮ وبعدين "إضافة إلى الشاشة الرئيسية".\nآيفون (Safari): دوس زرار المشاركة وبعدين "إضافة إلى الشاشة الرئيسية".','Android (Chrome): tap ⋮ then "Add to Home screen".\niPhone (Safari): tap Share then "Add to Home Screen".'],
+    ['📴 هل الموقع يشتغل من غير نت؟','📴 Does it work offline?','أيوه، بعد أول فتحة بالنت. المحاضرات لازم تفتحها مرة وإنت متصل الأول.','Yes, after the first visit. Open the lectures once while online first.'],
+    ['🔄 التحديث مش ظاهر، أعمل إيه؟','🔄 I can’t see the update','اتأكد إنك متصل بالنت، واقفل الموقع وافتحه تاني أو اعمل refresh.','Check your connection, then close and reopen the site or refresh.']]],
+   ['المذاكرة والامتحان','Study & exam',[
+    ['⏱️ إزاي أبدأ امتحان تجريبي؟','⏱️ How do I start a mock exam?','افتح "الامتحان" من الشريط، اختار العدد والمحاور، وابدأ.','Open "Exam" in the bar, choose the number and topics, then start.',()=>(document.querySelector('[data-bnav="exam"]')).click()],
+    ['❌ بنك الأخطاء بيشتغل إزاي؟','❌ How does the mistakes bank work?','أي سؤال تغلط فيه بيدخل البنك، ومبيخرجش غير لما تحله صح مرتين ورا بعض.','Wrong answers go to the bank and leave after two correct answers in a row.',tab('mistakes')],
+    ['🚩 إزاي أعلّم على سؤال وأرجعله؟','🚩 How do I flag a question?','وإنت في الامتحان دوس "🚩 راجعه بعدين" تحت السؤال.','During an exam, tap "🚩 Flag for later" under the question.'],
+    ['📊 أشوف تقدمي منين؟','📊 Where is my progress?','من "المزيد" وبعدين "تقدمي".','Open "More", then "My progress".',tab('progress')]]],
+   ['الملفات','Files',[
+    ['📚 إزاي أنزّل الملخصات؟','📚 How do I download summaries?','افتح "الملخصات" ودوس ⬇️.','Open "Summaries" and tap ⬇️.',tab('summaries')],
+    ['📑 فين المحاضرات وإزاي أحمّلها؟','📑 Where are the lectures?','من "المزيد" وبعدين "المحاضرات"، ودوس ⬇️ للتحميل.','Open "More", then "Lectures". Tap ⬇️ to download.',tab('lectures')]]],
+   ['الإعدادات والتواصل','Settings & contact',[
+    ['🌐 إزاي أغيّر اللغة؟','🌐 How do I change the language?','دوس ⚙️ فوق، وبعدين زرار اللغة.','Tap ⚙️ at the top, then the language button.',gear],
+    ['🔠 إزاي أكبّر الخط؟','🔠 How do I enlarge the text?','دوس ⚙️ وبعدين أ+ أو أ−.','Tap ⚙️, then A+ or A−.',gear],
+    ['🐞 لقيت إجابة غلط، أبلّغ إزاي؟','🐞 How do I report a wrong answer?','دوس "⚠️ بلّغ عن خطأ" عند السؤال نفسه.','Tap the "Report a mistake" (⚠️) button on that question.'],
+    ['💌 إزاي أقيّم المنصة أو أشاركها؟','💌 How do I rate or share it?','في الصفحة الرئيسية هتلاقي "قيّمنا" و"شارك المنصة".','Find "Feedback" and "Share" on the home page.',see('.share-btn:last-of-type')]]]
+  ];const ALL = QA.flatMap(c => c[2]);
+ALL.push(
+  ["🃏 البطاقات التعليمية فين وبتشتغل إزاي؟", "🃏 Where are the flashcards and how do they work?", "من \"المزيد\" وبعدين \"البطاقات\". دوس على البطاقة تقلبها وتشوف الإجابة، وبعدين قيّم نفسك: لو عارفها هترجعلك بعد أيام أطول، ولو محتاج مراجعة ترجعلك بعد 10 دقايق. وتقدر تصنفها أو تخلطها.", "Open \"More\", then \"Flashcards\". Tap a card to flip it, then rate yourself: known cards return after longer gaps, missed ones after 10 minutes. You can filter or shuffle them.", tab("flashcards")],
+  ["⚡ إزاي أستخدم مختبر البوابات المنطقية؟", "⚡ How do I use the logic gates lab?", "من \"المزيد\" وبعدين \"مختبر البوابات\". اختار بوابة من الـ 8، وبدّل المدخلات A و B، وشوف المخرج والمعادلة والصف النشط في جدول الحقيقة.", "Open \"More\", then the logic gates lab. Pick one of 8 gates, toggle inputs A and B, and watch the output, equation and truth table row.", tab("lab")]
+);
+const KEYS = ["شاشه رئيسيه تطبيق ثبت تثبيت install home screen","نت انترنت اوفلاين offline","تحديث refresh update","امتحان exam mock","اخطاء غلطاتي mistake","اعلم علامه flag mark","تقدم مستوي progress","ملخص summar","محاضر lecture pdf","لغه عربي انجليزي language","خط اكبر اصغر font zoom","غلط خطا ابلغ report wrong","قيم تقييم شارك rate share", "بطاقه بطاقات كروت flashcard", "مختبر بوابه بوابات منطقيه gate logic lab"].map(k => k.split(" "));
+const norm = t => t.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+const en = () => typeof appState !== "undefined" && appState.expLang === "en";
 
 /* ========= 3) ألوان الإطار الناري والفقاعة ========= */
 const css = `
 #itd{--f1:#ff3b1f;--f2:#ff8a00;--f3:#ffd45a;--bg:#0b1120;--z:#38bdf8;--nav:64px;
  position:fixed;inset:auto 0 var(--nav) 0;height:0;z-index:900;direction:rtl;font-family:inherit}
 #itd *{box-sizing:border-box}
-#itd [hidden]{display:none!important}
-#itd .nap{position:absolute;bottom:-5px;left:10px;width:min(230px,58vw);aspect-ratio:512/187;
+#itd[hidden],#itd [hidden]{display:none!important}
+#itd .nap{position:absolute;bottom:-5px;left:10px;width:min(150px,40vw);aspect-ratio:512/187;
  border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 0 7px #ff4d1f66)}
 #itd .nap img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:itdB 3.8s ease-in-out infinite}
 #itd .nap .body{clip-path:polygon(0 0,100% 0,100% 62%,66% 62%,66% 100%,0 100%)}
@@ -43,12 +62,12 @@ const css = `
 #itd .nap i{position:absolute;left:24%;top:0;color:var(--z);font:700 15px system-ui;opacity:0;text-shadow:0 0 8px var(--z);animation:itdZ 3s ease-out infinite}
 #itd .nap i:nth-of-type(2){animation-delay:1s;font-size:19px}
 #itd .nap i:nth-of-type(3){animation-delay:2s;font-size:23px}
-#itd .tip{position:absolute;left:12px;bottom:92px;max-width:230px;padding:9px 13px;color:#fff;font:14px/1.6 inherit;cursor:pointer;
+#itd .tip{position:absolute;left:12px;bottom:64px;max-width:230px;padding:9px 13px;color:#fff;font:14px/1.6 inherit;cursor:pointer;
  background:#0b1120e6;border:1.5px solid var(--f2);border-radius:14px 14px 14px 3px;box-shadow:0 0 14px #ff5a1f88}
 #itd .panel{position:absolute;bottom:8px;left:8px;width:min(370px,calc(100vw - 16px));
- height:min(390px,calc(100dvh - var(--nav) - 140px));display:flex;flex-direction:column;color:#eaf0ff;
+ height:min(520px,calc(100dvh - var(--nav) - 150px));display:flex;flex-direction:column;color:#eaf0ff;
  background:var(--bg);border:2px solid var(--f2);border-radius:18px;animation:itdF 1.4s ease-in-out infinite alternate}
-#itd .perch{position:absolute;bottom:calc(100% - 13px);left:50%;translate:-50% 0;width:min(290px,80%);pointer-events:none;
+#itd .perch{position:absolute;bottom:calc(100% - 13px);left:50%;translate:-50% 0;width:min(210px,60%);pointer-events:none;
  transform-origin:50% 100%;animation:itdB 3.8s ease-in-out infinite}
 #itd header{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;border-bottom:1px solid #ffffff1f;font-weight:700}
 #itd header span{width:8px;height:8px;border-radius:50%;background:#22c55e}
@@ -62,6 +81,9 @@ const css = `
 #itd .fly{position:absolute;width:190px;pointer-events:none;z-index:3}
 #itd .spark{position:absolute;border-radius:50%;pointer-events:none;z-index:2;mix-blend-mode:screen;
  background:radial-gradient(#fff,var(--f3) 25%,var(--f2) 50%,var(--f1) 65%,transparent 72%)}
+#itd .log>*{flex:none}#itd .chips{display:flex;flex-wrap:wrap;gap:7px}
+#itd .chips button,#itd .go{font:13px/1.5 inherit;color:#ffe8c2;background:transparent;border:1px solid var(--f2);border-radius:20px;padding:7px 12px;cursor:pointer}
+#itd .go{background:#d9361e;color:#fff;align-self:flex-start}
 @keyframes itdB{50%{scale:1.008 1.04}}
 @keyframes itdT{0%,82%,100%{rotate:0deg}86%{rotate:-4deg}90%{rotate:2deg}94%{rotate:-2deg}}
 @keyframes itdZ{20%{opacity:1}100%{opacity:0;translate:26px -38px}}
@@ -116,14 +138,14 @@ function schedule() {
 // نفثة النار
 function burst(x, y) {
   if (calm) return;
-  for (let i = 0; i < 36; i++) {
-    const p = document.createElement("div"), d = 16 + Math.random() * 46;
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("div"), d = 20 + Math.random() * 62;
     p.className = "spark";
     p.style.cssText = `width:${d}px;height:${d}px;left:${x - d / 2}px;top:${y - d / 2}px`;
     root.append(p);
     p.animate([{ transform: "scale(.4)", opacity: 1 },
       { transform: `translate(${(Math.random() - .5) * 340}px,${(Math.random() - .35) * 260}px) scale(1.3)`, opacity: 0 }],
-      { duration: 280 + Math.random() * 220, easing: "ease-out", fill: "forwards" }).onfinish = () => p.remove();
+      { duration: 420 + Math.random() * 180, easing: "ease-out", fill: "forwards" }).onfinish = () => p.remove();
   }
 }
 
@@ -155,8 +177,8 @@ async function open() {
   const h = root.getBoundingClientRect().top, r = panel.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top - h + 30);      // ج) النار
   panel.style.visibility = "";
-  if (!calm) panel.animate([{ clipPath: "circle(0% at 50% 0%)" }, { clipPath: "circle(150% at 50% 0%)" }], { duration: 200 });
-  await wait(200);                                  // د) الاستقرار
+  if (!calm) panel.animate([{ clipPath: "circle(0% at 50% 0%)" }, { clipPath: "circle(150% at 50% 0%)" }], { duration: 500 });
+  await wait(500);                                  // د) الاستقرار
   img.src = IMG.sleep; img.style.cssText = ""; tail.hidden = false;
   busy = false;
 }
@@ -170,23 +192,82 @@ async function close() {
   nap.style.visibility = ""; busy = false; schedule();
 }
 
-const say = (text, cls = "") => {
-  const p = document.createElement("p");
-  p.className = cls; p.textContent = text;
-  log.append(p); log.scrollTop = log.scrollHeight;
-  return p;
-};
-$("form").onsubmit = async e => {
+const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls || ""; if (text) e.textContent = text; return e; };
+const show = node => { log.append(node); return node; };
+let page = 0;
+function chips() {
+  const wrap = el("div", "chips");
+  for (let i = 0; i < 5; i++) {
+    const q = ALL[(page * 5 + i) % ALL.length], b = el("button", "", en() ? q[1] : q[0]);
+    b.type = "button"; b.onclick = () => answer(q); wrap.append(b);
+  }
+  const more = el("button", "", en() ? "↻ More questions" : "↻ أسئلة تانية");
+  more.type = "button"; more.onclick = () => { page = (page + 1) % Math.ceil(ALL.length / 5); const next = chips(); wrap.replaceWith(next); next.scrollIntoView({ block: "nearest" }); };
+  wrap.append(more); return wrap;
+}
+function greet() {
+  page = 0; log.textContent = "";
+  show(el("p", "", en() ? "Hi 👋 I’m the IT Dragon. Ask me about the platform." : "أهلاً 👋 أنا تنين ال IT، اسألني عن المنصة."));
+  show(chips());
+  input.placeholder = en() ? "Type your question…" : "اكتب سؤالك هنا...";
+  log.dir = en() ? "ltr" : "rtl"; log.scrollTop = 0;
+}
+function answer(q, typed) {
+  const me = show(el("p", "me", typed || (en() ? q[1] : q[0])));
+  show(el("p", "", q ? (en() ? q[3] : q[2]) : (en() ? "I answer questions about using the platform. Pick one below 👇" : "أنا بجاوب عن استخدام المنصة. اختار سؤال من دول 👇")));
+  if (q && q[4]) {
+    const go = show(el("button", "go", en() ? "Take me there 🐉" : "وديني هناك 🐉"));
+    go.type = "button"; go.onclick = async e => { e.stopPropagation(); await close(); q[4](); };
+  }
+  show(chips());
+  log.scrollTop += me.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+}
+$("form").onsubmit = e => {
   e.preventDefault();
-  const q = input.value.trim();
-  if (!q) return;
-  say(q, "me"); input.value = "";
-  const a = say("…");
-  try { a.textContent = await CFG.ask(q); }
-  catch { a.textContent = "الرد ما وصلش. اتأكد من النت وابعت تاني."; }
-  log.scrollTop = log.scrollHeight;
+  const q = input.value.trim(); if (!q) return; input.value = "";
+  let best = null, max = 0;
+  ALL.forEach((item, i) => { const score = KEYS[i].reduce((n, k) => n + (norm(q).includes(k) ? k.length : 0), 0); if (score > max) { max = score; best = item; } });
+  answer(best, q);
 };
-nap.onclick = tip.onclick = open;
+input.onkeydown = e => { if (e.key !== "Escape") e.stopPropagation(); };
+// يستخبى في الملخصات والمحاضرات ووضع التركيز والقائمة
+const navEl = document.querySelector(".nav-tabs");
+const hide = () => {
+  const c = document.body.classList;
+  root.hidden = c.contains("sum-page") || c.contains("lec-page") || c.contains("focus") || !!(navEl && navEl.classList.contains("open"));
+  if (!root.hidden) place();
+};
+[document.body, navEl].forEach(n => n && new MutationObserver(hide).observe(n, { attributes: true, attributeFilter: ["class"] }));
+// الخمول: أي لمسة تعيد العد
+["pointerdown", "keydown", "scroll"].forEach(ev => addEventListener(ev, () => { tip.hidden = true; schedule(); }, { passive: true, capture: true }));
+// مزاج التنين بعد تسليم الامتحان
+const moodCss = document.createElement("style");
+moodCss.textContent = `#itd-mood{position:fixed;left:12px;right:12px;max-width:360px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:950;display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:#0b1120f2;border:2px solid #ff8a00;border-radius:18px;box-shadow:0 0 18px #ff5a1f99;line-height:1.7;cursor:pointer}
+#itd-mood img{width:110px;flex:none;animation:itdHappy .8s ease-in-out infinite}#itd-mood.sad img{animation:itdCheer 2s ease-in-out infinite}
+#itd-mood i{position:absolute;top:-12px;font-style:normal;font-size:22px;opacity:0;animation:itdPop 1.5s ease-out infinite}
+@keyframes itdHappy{50%{translate:0 -12px;rotate:-5deg}}@keyframes itdCheer{50%{translate:0 -4px}}@keyframes itdPop{30%{opacity:1}100%{opacity:0;translate:0 -36px}}
+@media(prefers-reduced-motion:reduce){#itd-mood *{animation:none!important}}`;
+document.head.append(moodCss);
+function mood(pct) {
+  document.getElementById("itd-mood")?.remove();
+  const good = pct >= 70, box = el("div", good ? "" : "sad"), img = el("img");
+  box.id = "itd-mood"; box.dir = en() ? "ltr" : "rtl"; img.src = IMG.wake; img.alt = "";
+  box.append(img, el("div", "", good
+    ? (en() ? `🎉 ${pct}%! Amazing, champion!` : `🎉 ${pct}%! عاش يا وحش، فرحتني 🔥`)
+    : (en() ? `${pct}% is just the start 💪 Review your mistakes and try again.` : `${pct}% مجرد بداية 💪 راجع أخطاءك وجرب تاني، أنا معاك.`)));
+  (good ? ["🎉", "❤️", "✨", "🔥"] : ["💪"]).forEach((x, k) => { const i = el("i", "", x); i.style.left = 8 + k * 27 + "%"; i.style.animationDelay = k * .3 + "s"; box.append(i); });
+  box.onclick = () => box.remove();
+  document.body.append(box);
+  setTimeout(() => box.remove(), 7000);
+}
+const submit = window.submitExam;
+if (submit) window.submitExam = function () {
+  const before = appState.examsCompleted;
+  submit.apply(this, arguments);
+  if (appState.examsCompleted > before) mood(appState.examHistory[0].percent);
+};
+
+nap.onclick = tip.onclick = () => { greet(); open(); };
 $("header button").onclick = close;
 addEventListener("keydown", e => e.key === "Escape" && close());
 addEventListener("resize", place);
