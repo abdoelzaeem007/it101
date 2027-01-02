@@ -1,128 +1,25 @@
-/* IT101 Dragon Assistant — realistic sleeping pose + cinematic chat skin */
-#dg-btn.nap{
-  width:min(410px,94vw)!important;
-  height:min(205px,47vw)!important;
-  left:50%!important;
-  transform:translateX(-50%);
-  pointer-events:auto!important;
-  cursor:pointer;
-  filter:drop-shadow(0 7px 13px rgba(0,0,0,.62))
-         drop-shadow(0 0 16px rgba(249,115,22,.24));
-  z-index:206;
-}
-#dg-btn.nap .dg-art{
-  display:block;
-  width:100%;
-  height:100%;
-  background-image:url("../img/dragon-sleep-realistic.png");
-  background-repeat:no-repeat;
-  background-position:center bottom;
-  background-size:contain;
-  transform-origin:50% 88%;
-  animation:it101DragonBreath 4.2s ease-in-out infinite;
-}
-#dg-btn.nap .dg-art svg{display:none!important}
-#dg-btn.nap i{
-  top:2px!important;
-  left:17%!important;
-  color:#70cfff!important;
-  font-size:21px!important;
-  text-shadow:0 0 12px #38bdf8,0 0 22px #2563eb;
-  z-index:2;
-}
-#dg-btn.nap.peeking .dg-art{animation:it101DragonPeek .55s ease-in-out 2}
-@keyframes it101DragonBreath{
-  0%,100%{transform:translateY(0) scale(1)}
-  50%{transform:translateY(-3px) scale(1.012,.985)}
-}
-@keyframes it101DragonPeek{
-  0%,100%{transform:translateY(0) rotate(0)}
-  35%{transform:translateY(-8px) rotate(-1.5deg)}
-  70%{transform:translateY(-2px) rotate(1deg)}
-}
-body.dg-mini #dg-btn.nap{
-  width:min(220px,62vw)!important;
-  height:min(110px,31vw)!important;
-}
-#dg-box{
-  background:linear-gradient(160deg,#0b1730 0%,#071225 65%,#101b36 100%)!important;
-  color:#eaf4ff!important;
-  border:2px solid #fb7a24!important;
-  border-radius:22px!important;
-  box-shadow:0 0 15px #fb7a2466,0 0 38px #f9731644,0 18px 48px #000b!important;
-  animation:it101ChatGlow 1.8s ease-in-out infinite alternate!important;
-}
-#dg-head{
-  background:linear-gradient(110deg,#172b50,#0b1730 65%,#3b1720)!important;
-  border-bottom:1px solid #28517b;
-  color:#f8fbff!important;
-}
-#dg-av{
-  background:radial-gradient(circle at 35% 30%,#ffb347,#d7351e 55%,#65131b)!important;
-  border:1px solid #ffb45c;
-  box-shadow:0 0 14px #fb923c77;
-}
-#dg-log{
-  background:
-    radial-gradient(ellipse at 85% 0%,#12335b66,transparent 55%),
-    linear-gradient(180deg,#08152c,#0b1730)!important;
-}
-#dg-mood{background:#0b1730!important;color:#f8fbff!important}
-.dg-m{
-  background:linear-gradient(145deg,#17294a,#101d37)!important;
-  color:#eef6ff!important;
-  border:1px solid #294c73!important;
-  box-shadow:0 5px 15px #0003;
-}
-.dg-me{
-  background:linear-gradient(120deg,#a92d20,#ed5a21)!important;
-  color:#fff!important;
-  border:1px solid #ff9b45!important;
-}
-.dg-q,.dg-go{
-  background:#102545!important;
-  color:#d9efff!important;
-  border:1px solid #2674a9!important;
-}
-.dg-q:active,.dg-go:active{transform:scale(.97)}
-.dg-go{
-  background:linear-gradient(120deg,#b93620,#f97316)!important;
-  border-color:#ffae55!important;
-  color:#fff!important;
-}
-#dg-form{
-  background:#0b1730!important;
-  border-top:1px solid #24466b!important;
-}
-#dg-in{
-  background:#071225!important;
-  color:#f8fbff!important;
-  border:1px solid #3678aa!important;
-}
-#dg-in::placeholder{color:#8ea8c5}
-#dg-send{
-  background:linear-gradient(145deg,#1d8be8,#0755b8)!important;
-  color:#fff!important;
-  box-shadow:0 0 15px #168bff55;
-}
-#dg-note{
-  background:#08152a!important;
-  color:#91a9c7!important;
-}
-#dg-head button{color:#e9f5ff!important}
-@keyframes it101ChatGlow{
-  from{box-shadow:0 0 12px #fb7a2455,0 0 28px #f9731633,0 18px 48px #000b}
-  to{box-shadow:0 0 20px #ff9a3c99,0 0 44px #f9731655,0 18px 48px #000b}
-}
-@media(max-width:520px){
-  #dg-btn.nap{width:min(340px,96vw)!important;height:min(170px,48vw)!important}
-  #dg-box{
-    left:8px!important;right:8px!important;
-    width:auto!important;
-    height:min(70dvh,570px)!important;
-    max-height:calc(100dvh - 150px)!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #dg-btn.nap .dg-art,#dg-box{animation:none!important}
-}
+/* IT101 Dragon identity — same detailed red/gold dragon across all poses */
+#dg-btn.nap{pointer-events:auto!important;width:min(420px,94vw)!important;height:min(190px,43vw)!important;left:50%!important;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;filter:drop-shadow(0 8px 14px #000b) drop-shadow(0 0 16px #f9731666)}
+#dg-btn .dg-art{display:block;width:100%;height:100%;background-position:center bottom;background-repeat:no-repeat;background-size:contain;transform-origin:50% 88%}
+#dg-btn .dg-art svg{display:none!important}
+#dg-btn .dg-art[data-p="sleep"]{background-image:url('../img/dragon-sleep.png');animation:dragonSleep 3s ease-in-out infinite}
+#dg-btn .dg-art[data-p="fly"]{background-image:url('../img/dragon-awake.png');animation:dragonAlert .55s ease-out both}
+#dg-btn .dg-art[data-p="fire"]{background-image:url('../img/dragon-fire.png');animation:dragonAlert .28s ease-out both}
+#dg-btn.nap i{top:0!important;left:18%!important;color:#67d8ff!important;text-shadow:0 0 10px #38bdf8,0 0 20px #2563eb;font-size:20px!important}
+#dg-btn.awake{width:min(240px,48vw)!important;height:min(190px,38vw)!important;left:50%!important;transform:translateX(-50%)}
+#dg-btn.sit{width:min(260px,54vw)!important;height:min(185px,38vw)!important;left:50%!important;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#dg-btn.sit .dg-art{animation:dragonHover 1.5s ease-in-out infinite}
+#dg-av{background:url('../img/dragon-awake.png') center/cover no-repeat!important;border:1px solid #ff9b45!important;box-shadow:0 0 13px #fb923c99!important;color:transparent!important}
+#dg-box{background:linear-gradient(155deg,#09172f,#071225 68%,#191b35)!important;color:#eef6ff!important;border:2px solid #fb812b!important;border-radius:22px!important;box-shadow:0 0 16px #fb812b77,0 0 40px #f9731644,0 18px 48px #000b!important}
+#dg-head{background:linear-gradient(110deg,#182f55,#0a1730 70%,#421b24)!important;border-bottom:1px solid #31577c!important;color:#fff!important}
+#dg-log{background:radial-gradient(ellipse at 85% 0%,#12335b66,transparent 55%),#08152c!important}
+.dg-m{background:linear-gradient(145deg,#17294a,#101d37)!important;color:#eef6ff!important;border:1px solid #294c73!important}
+.dg-me{background:linear-gradient(120deg,#a92d20,#ed5a21)!important;color:#fff!important;border:1px solid #ff9b45!important}
+.dg-q,.dg-go{background:#102545!important;color:#d9efff!important;border:1px solid #2674a9!important}
+.dg-go{background:linear-gradient(120deg,#b93620,#f97316)!important;color:#fff!important;border-color:#ffae55!important}
+#dg-form{background:#0b1730!important;border-top:1px solid #24466b!important}#dg-in{background:#071225!important;color:#f8fbff!important;border:1px solid #3678aa!important}#dg-in::placeholder{color:#8ea8c5}#dg-send{background:linear-gradient(145deg,#1d8be8,#0755b8)!important;color:#fff!important}
+@keyframes dragonSleep{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012,.99)}}
+@keyframes dragonAlert{0%{transform:translateY(10px) scale(.94);filter:brightness(.8)}100%{transform:translateY(0) scale(1);filter:brightness(1.12)}}
+@keyframes dragonHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:520px){#dg-btn.nap{width:min(330px,94vw)!important;height:min(145px,42vw)!important}#dg-btn.sit,#dg-btn.awake{width:min(190px,52vw)!important;height:min(140px,38vw)!important}#dg-box{left:8px!important;right:8px!important;width:auto!important;height:min(70dvh,570px)!important;max-height:calc(100dvh - 150px)!important}}
+@media(prefers-reduced-motion:reduce){#dg-btn .dg-art{animation:none!important}}
