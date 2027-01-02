@@ -5,6 +5,14 @@ self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // النت الأول علشان التحديثات توصل، ولو مفيش نت نرجع للنسخة المحفوظة
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||e.request.url.includes('goatcounter.com/counter/'))return;
+  // المحاضرات: من الجهاز الأول، ومتتحملش غير مرة واحدة
+  if(new URL(e.request.url).pathname.endsWith('/IT101-final-content.pdf')){
+    e.respondWith(caches.open('it101-lectures-v1').then(c=>c.match(e.request,{ignoreSearch:true}).then(m=>m||fetch(e.request).then(r=>{
+      if(r.status===200)e.waitUntil(c.put(e.request,r.clone()));
+      return r;
+    }))));
+    return;
+  }
   e.respondWith(fetch(e.request).then(r=>{
     if(r.ok||r.type==='opaque'){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,copy)))}
     return r;
