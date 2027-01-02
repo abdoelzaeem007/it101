@@ -244,7 +244,7 @@ body:has(#dg-box:not([hidden])) .floating-bottom-nav{visibility:hidden!important
     }
     function frame(now){
       if(!t0){t0=last=now}
-      const t=(now-t0)*.6,dt=Math.min(40,now-last);last=now;
+      const t=(now-t0)*1.4,dt=Math.min(40,now-last);last=now;
       // 0-1000 دخول، 1000-1300 شهيق، 1300-2600 نار، 2500-3300 خروج
       const d=t<2500?stay*ease(t/1000):stay+(end+L-stay)*ease((t-2500)/850);
       g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
@@ -270,12 +270,12 @@ body:has(#dg-box:not([hidden])) .floating-bottom-nav{visibility:hidden!important
       }
       if(t<3350)raf=requestAnimationFrame(frame);else finish();
     }
-    const guard=setTimeout(finish,8000);
+    const guard=setTimeout(finish,3500);
     cv.onclick=e=>{e.stopPropagation();finish()}; // دوسة = تخطي
     stopShow=finish;raf=requestAnimationFrame(frame);
   }
   function open(){
-    stop();tip.hidden=true;pose('fly','awake');
+    stop();tip.hidden=true;pose('fire','awake');
     start();box.hidden=false;
     const sit=()=>{btn.style.visibility='';pose('fly','sit');perch()};
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return sit();
