@@ -2,7 +2,7 @@
 (function(){
   const EN={
   'إنشاء وتطوير':'Created and developed by',
-  'الملخصات الدراسية':'Study Summaries',
+  'الملخصات الدراسية':'Summaries','المحاضرات':'Lectures',
   'IT101 — أساسيات تكنولوجيا المعلومات':'IT101 — IT Fundamentals',
   'جامعة أسيوط الأهلية • بنك الأسئلة الشامل (241 سؤال)، مختبر البوابات، البطاقات التعليمية والملخصات':'Assiut National University • Question bank (241 questions), logic gates lab, flashcards and summaries',
   '📊 تقدمي':'📊 My progress','العد التنازلي للامتحان النهائي':'Final exam countdown','الاثنين 11 يناير 2027، الساعة 11:15 ص':'Monday, 11 January 2027, 11:15 AM',
