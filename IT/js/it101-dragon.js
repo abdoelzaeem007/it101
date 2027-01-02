@@ -272,5 +272,8 @@ $("header button").onclick = close;
 addEventListener("keydown", e => e.key === "Escape" && close());
 addEventListener("resize", place);
 addEventListener("load", place);
+// الشريط ممكن يظهر متأخر أو مكانه يتغير: نتأكد من مكانه باستمرار
+setInterval(() => { if (!root.hidden && !busy) place(); }, 500);
+window.visualViewport?.addEventListener("resize", place);
 place(); schedule();
 })();
